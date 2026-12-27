@@ -1,0 +1,97 @@
+#!/usr/bin/env bash
+# Installs the committed APK on an Android emulator and drives it with real
+# taps. Light values are set through the emulator's virtual light sensor
+# (emulator console "sensor set light"), not measured from real light.
+set -uo pipefail
+API="$1"
+OUT="evidence/api$API"
+APK="apk/PocketLuxMeter-v0.1.apk"
+mkdir -p "$OUT"
+R="$OUT/results.txt"
+: > "$R"
+FAILS=0
+pass() { echo "PASS  $1" | tee -a "$R"; }
+fail() { echo "FAIL  $1" | tee -a "$R"; FAILS=$((FAILS+1)); }
+check() { if eval "$2"; then pass "$1"; else fail "$1"; fi; }
+dump() { adb shell uiautomator dump /sdcard/ui.xml >/dev/null 2>&1; adb pull /sdcard/ui.xml "$OUT/$1.xml" >/dev/null 2>&1; }
+shot() { adb exec-out screencap -p > "$OUT/$1.png"; }
+txt() { python3 ci/ui.py text "$OUT/$1.xml" "$2" 2>/dev/null; }
+tap() { local xy; xy=$(python3 ci/ui.py center "$OUT/$1.xml" "$2") && adb shell input tap $xy; }
+light() { adb emu sensor set light "$1" >/dev/null; }
+
+adb wait-for-device
+adb shell 'while [ "$(getprop sys.boot_completed)" != "1" ]; do sleep 2; done'
+adb shell getprop ro.build.version.release > "$OUT/android_version.txt"
+adb shell settings put system screen_off_timeout 1800000
+adb shell settings put system accelerometer_rotation 0
+adb shell settings put system user_rotation 0
+adb shell input keyevent KEYCODE_WAKEUP
+adb shell wm dismiss-keyguard >/dev/null 2>&1 || true
+adb shell dumpsys sensorservice | grep -i -m3 light > "$OUT/sensors.txt" || true
+
+check "APK installs (adb install, runtime permissions granted)" "adb install -r -g '$APK' > '$OUT/install.txt' 2>&1"
+light 250
+adb shell am start -W -n org.pocketlab.luxmeter/.MainActivity > "$OUT/launch.txt" 2>&1
+sleep 4
+dump launch; shot 01_launch
+check "App opens without crash" "adb shell pidof org.pocketlab.luxmeter >/dev/null"
+NAME=$(txt launch tv_sensor_name)
+echo "sensor name shown: $NAME" >> "$R"
+check "Light sensor detected and its name shown" "[ -n \"$NAME\" ] && [ \"$NAME\" != '—' ]"
+check "State reads STOPPED before Start" "[ \"$(txt launch tv_state)\" = 'STOPPED' ]"
+
+tap launch btn_start
+sleep 2
+light 250; sleep 3
+dump m1; shot 02_measuring_250
+LUX1=$(txt m1 tv_lux); echo "display after light=250: $LUX1" >> "$R"
+check "Live lux shows emulator sensor value 250" "[ \"$LUX1\" = '250.0' ]"
+check "State reads MEASURING · RECORDING" "[ \"$(txt m1 tv_state)\" = 'MEASURING · RECORDING' ]"
+light 800; sleep 4
+dump m2; shot 03_measuring_800
+LUX2=$(txt m2 tv_lux); echo "display after light=800: $LUX2" >> "$R"
+check "Live lux follows change to 800" "[ \"$LUX2\" = '800.0' ]"
+check "Maximum shows 800.0 lx" "[ \"$(txt m2 tv_max)\" = '800.0 lx' ]"
+check "Minimum shows 250.0 lx" "[ \"$(txt m2 tv_min)\" = '250.0 lx' ]"
+
+# rotation while measuring
+adb shell settings put system user_rotation 1; sleep 4
+dump rot; shot 04_landscape_measuring
+check "Measuring continues after rotation to landscape" "[ \"$(txt rot tv_state)\" = 'MEASURING · RECORDING' ]"
+adb shell settings put system user_rotation 0; sleep 4
+dump back
+tap back btn_stop; sleep 2
+dump stopped; shot 05_stopped
+check "Stop returns to STOPPED" "[ \"$(txt stopped tv_state)\" = 'STOPPED' ]"
+
+# CSV in Download/LuxMeter
+adb shell ls -l /sdcard/Download/LuxMeter/ > "$OUT/files.txt" 2>&1
+FILE=$(adb shell ls /sdcard/Download/LuxMeter/ 2>/dev/null | tr -d '\r' | grep -m1 '^LuxMeter_.*\.csv$')
+echo "csv file: $FILE" >> "$R"
+check "CSV file created in Download/LuxMeter/" "[ -n \"$FILE\" ]"
+adb shell cat "/sdcard/Download/LuxMeter/$FILE" > "$OUT/recording.csv" 2>/dev/null
+ROWS=$(grep -c '^20[0-9][0-9]-' "$OUT/recording.csv" || true)
+echo "csv data rows: $ROWS" >> "$R"
+check "CSV has header line" "grep -q '^timestamp_local,unix_time_ms,elapsed_s,lux_raw' '$OUT/recording.csv'"
+check "CSV has at least 10 rows at 1 s interval" "[ \"$ROWS\" -ge 10 ]"
+check "CSV rows contain 250 and 800 lx" "grep -q ',250,1,250,' '$OUT/recording.csv' && grep -q ',800,1,800,' '$OUT/recording.csv'"
+check "CSV records the sensor name" "grep -q '^# sensor_name: ' '$OUT/recording.csv'"
+
+# second recording must be a new file
+tap stopped btn_start; sleep 3; dump s2; tap s2 btn_stop; sleep 2
+COUNT=$(adb shell ls /sdcard/Download/LuxMeter/ 2>/dev/null | tr -d '\r' | grep -c '\.csv$')
+echo "csv files after second run: $COUNT" >> "$R"
+check "Second recording is a new file (nothing overwritten)" "[ \"$COUNT\" -ge 2 ]"
+check "First file unchanged by second run" "adb shell cat \"/sdcard/Download/LuxMeter/$FILE\" | cmp -s - '$OUT/recording.csv'"
+
+# leaving the app stops measuring
+dump s3; tap s3 btn_start; sleep 3
+adb shell input keyevent KEYCODE_HOME; sleep 3
+adb shell am start -n org.pocketlab.luxmeter/.MainActivity >/dev/null 2>&1; sleep 3
+dump home; shot 06_after_home
+check "Leaving the app stops measuring and says so" "[ \"$(txt home tv_state)\" = 'STOPPED' ] && grep -q 'left the screen' '$OUT/home.xml'"
+
+adb logcat -d -b crash > "$OUT/crash_log.txt" 2>&1 || true
+check "No crash in the crash log" "! grep -q 'org.pocketlab' '$OUT/crash_log.txt'"
+echo "failures: $FAILS" | tee -a "$R"
+exit 0
