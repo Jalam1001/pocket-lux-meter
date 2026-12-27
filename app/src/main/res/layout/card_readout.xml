@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/card_readout" style="@style/Card">
+
+    <TextView android:id="@+id/tv_state"
+        android:layout_width="wrap_content" android:layout_height="wrap_content"
+        android:textSize="@dimen/text_label" android:textStyle="bold"
+        android:textColor="@color/accent" android:letterSpacing="0.05"
+        android:text="@string/state_idle" />
+
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:orientation="horizontal" android:gravity="bottom">
+        <TextView android:id="@+id/tv_lux"
+            android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content"
+            android:textSize="@dimen/text_readout" android:textColor="@color/text_primary"
+            android:fontFamily="monospace" android:textStyle="bold" android:maxLines="1"
+            android:autoSizeTextType="uniform" android:autoSizeMinTextSize="32sp"
+            android:autoSizeMaxTextSize="@dimen/text_readout"
+            android:text="@string/no_value" android:contentDescription="@null" />
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:textSize="@dimen/text_readout_unit" android:textColor="@color/text_secondary"
+            android:paddingBottom="12dp" android:paddingLeft="8dp"
+            android:text="@string/unit_lux" />
+    </LinearLayout>
+
+    <TextView android:id="@+id/tv_cal_badge"
+        android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:textSize="@dimen/text_small" android:textColor="@color/warning"
+        android:textStyle="bold" android:text="@string/badge_uncalibrated" />
+</LinearLayout>

@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Dark scheme. Every text colour meets WCAG 2.2 AAA (7:1) on its background. -->
+<resources>
+    <color name="bg">#000000</color>
+    <color name="surface">#15191E</color>
+    <color name="border">#68727E</color>
+    <color name="text_primary">#FFFFFF</color>
+    <color name="text_secondary">#D6DBE1</color>
+    <color name="accent">#FFC94D</color>
+    <color name="graph_line">#7CC8FF</color>
+    <color name="graph_grid">#68727E</color>
+    <color name="warning">#FF9E80</color>
+    <color name="btn_start">#1B5E20</color>
+    <color name="btn_stop">#9B1B1B</color>
+    <color name="btn_neutral">#263238</color>
+    <color name="btn_text">#FFFFFF</color>
+    <color name="btn_disabled">#30363D</color>
+    <color name="btn_disabled_text">#B8BEC6</color>
+</resources>

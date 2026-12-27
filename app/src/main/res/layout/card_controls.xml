@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/card_controls"
+    android:layout_width="match_parent" android:layout_height="wrap_content"
+    android:orientation="horizontal" android:layout_marginBottom="@dimen/gap">
+    <Button android:id="@+id/btn_start" style="@style/BigButton"
+        android:background="@drawable/btn_start" android:text="@string/btn_start"
+        android:layout_marginRight="8dp" />
+    <Button android:id="@+id/btn_stop" style="@style/BigButton"
+        android:background="@drawable/btn_stop" android:text="@string/btn_stop"
+        android:layout_marginRight="8dp" />
+    <Button android:id="@+id/btn_reset" style="@style/BigButton"
+        android:background="@drawable/btn_neutral" android:text="@string/btn_reset" />
+</LinearLayout>

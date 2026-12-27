@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Landscape: read-out and controls on the left, graph and settings on the right. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent" android:layout_height="match_parent"
+    android:orientation="horizontal">
+    <ScrollView android:id="@+id/scroll"
+        android:layout_width="0dp" android:layout_weight="2" android:layout_height="match_parent">
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:orientation="vertical" android:padding="@dimen/pad"
+            android:paddingRight="8dp">
+            <include layout="@layout/header" />
+            <include layout="@layout/card_no_sensor" />
+            <include layout="@layout/card_readout" />
+            <include layout="@layout/card_controls" />
+            <include layout="@layout/card_stats" />
+        </LinearLayout>
+    </ScrollView>
+    <ScrollView android:id="@+id/scroll_right"
+        android:layout_width="0dp" android:layout_weight="3" android:layout_height="match_parent">
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:orientation="vertical" android:padding="@dimen/pad"
+            android:paddingLeft="8dp">
+            <include layout="@layout/card_graph" />
+            <include layout="@layout/card_settings" />
+            <include layout="@layout/card_sensor" />
+            <include layout="@layout/card_about" />
+        </LinearLayout>
+    </ScrollView>
+</LinearLayout>

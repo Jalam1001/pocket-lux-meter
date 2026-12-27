@@ -1,0 +1,99 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Pocket Lux Meter</string>
+    <string name="unit_lux">lx</string>
+
+    <string name="state_idle">STOPPED</string>
+    <string name="state_waiting">WAITING FOR SENSOR</string>
+    <string name="state_measuring">MEASURING</string>
+    <string name="state_recording">MEASURING · RECORDING</string>
+    <string name="no_value">—</string>
+
+    <string name="badge_uncalibrated">UNCALIBRATED · raw sensor output</string>
+    <string name="badge_calibrated">Corrected ×%1$s (your factor) · raw %2$s lx</string>
+
+    <string name="label_min">Minimum</string>
+    <string name="label_max">Maximum</string>
+    <string name="label_avg">Time-weighted average</string>
+    <string name="label_exposure">Cumulative exposure</string>
+    <string name="label_duration">Measured time</string>
+    <string name="label_readings">Sensor readings</string>
+    <string name="unit_lux_hours">lx·h</string>
+
+    <string name="graph_title">Illuminance over time</string>
+    <string name="graph_empty">Press Start to measure</string>
+    <string name="graph_axis_lux">lx</string>
+
+    <string name="btn_start">Start</string>
+    <string name="btn_stop">Stop</string>
+    <string name="btn_reset">Reset</string>
+
+    <string name="section_settings">Recording</string>
+    <string name="label_interval">Recording interval</string>
+    <string name="label_record">Save CSV file while measuring</string>
+    <string name="label_calibration">Calibration correction factor</string>
+    <string name="hint_calibration">1.0</string>
+    <string name="calibration_help">Displayed lux = raw lux × factor. Leave at 1.0 unless you have compared this phone with a calibrated lux meter. Allowed range 0.01 to 100.</string>
+    <string name="btn_apply">Apply</string>
+    <string name="btn_default">Use 1.0</string>
+    <string name="label_storage">Save to</string>
+    <string name="btn_choose_folder">Choose folder</string>
+    <string name="btn_default_folder">Use default</string>
+    <string name="btn_export">Export last CSV</string>
+    <string name="last_file">Last file: %1$s</string>
+    <string name="last_file_none">No file recorded yet.</string>
+    <string name="recording_now">Recording to %1$s (%2$d rows)</string>
+    <string name="locked_while_measuring">Stop measuring to change these settings.</string>
+
+    <string name="section_sensor">Sensor</string>
+    <string name="label_sensor_choice">Light sensor</string>
+    <string name="label_sensor_name">Name</string>
+    <string name="label_sensor_vendor">Manufacturer</string>
+    <string name="label_sensor_resolution">Resolution</string>
+    <string name="label_sensor_range">Measurement range</string>
+    <string name="label_sensor_version">Version</string>
+    <string name="label_sensor_power">Power</string>
+    <string name="label_sensor_delay">Fastest rate</string>
+    <string name="label_sensor_mode">Reporting</string>
+    <string name="label_sensor_accuracy">Accuracy status</string>
+    <string name="sensor_delay_value">%1$s ms between readings</string>
+    <string name="sensor_delay_on_change">reports when light changes</string>
+    <string name="sensor_power_value">%1$s mA</string>
+    <string name="sensor_range_value">0 to %1$s lx</string>
+    <string name="sensor_resolution_value">%1$s lx</string>
+    <string name="sensor_count">%1$d light sensors found</string>
+    <string name="accuracy_high">high</string>
+    <string name="accuracy_medium">medium</string>
+    <string name="accuracy_low">low</string>
+    <string name="accuracy_unreliable">unreliable</string>
+    <string name="accuracy_none">no contact</string>
+
+    <string name="section_about">About these numbers</string>
+    <string name="about_text">This app shows what the phone\'s ambient light sensor reports. Phone sensors are made for screen brightness, not for science: they differ between models, sit behind glass or under the display, respond to the angle of the light, and some read the screen\'s own light. Without a calibration factor the values are uncalibrated and can be off by a large margin. The sensor reports only when the light changes, so a value holds until the next reading. Measuring pauses if you leave the app or lock the screen; the screen stays on while measuring.</string>
+
+    <string name="no_sensor_title">No light sensor found</string>
+    <string name="no_sensor_body">Android reports no ambient light sensor (TYPE_LIGHT) on this device, so there is nothing to measure. The app does not invent readings.</string>
+    <string name="msg_no_sensor_short">This device has no light sensor.</string>
+    <string name="msg_sensor_refused">Android refused to start the light sensor.</string>
+    <string name="msg_file_failed">Could not create the CSV file: %1$s</string>
+    <string name="msg_write_failed">Writing the CSV file failed, measuring stopped: %1$s</string>
+    <string name="msg_paused_background">Measuring stopped because the app left the screen.</string>
+    <string name="msg_permission_needed">Allow storage access to save in Download/LuxMeter, or choose another folder.</string>
+    <string name="msg_bad_factor">Enter a number from 0.01 to 100.</string>
+    <string name="msg_factor_set">Calibration factor set to %1$s.</string>
+    <string name="msg_no_export">Record a measurement first.</string>
+    <string name="msg_no_share_app">No app on this phone can receive the file.</string>
+    <string name="msg_folder_set">Saving to %1$s</string>
+    <string name="export_chooser">Export CSV</string>
+
+    <string-array name="intervals">
+        <item>0.25 s</item>
+        <item>0.5 s</item>
+        <item>1 s</item>
+        <item>2 s</item>
+        <item>5 s</item>
+        <item>10 s</item>
+        <item>30 s</item>
+        <item>60 s</item>
+    </string-array>
+</resources>

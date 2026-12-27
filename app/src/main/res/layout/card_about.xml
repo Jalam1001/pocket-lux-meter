@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/card_about" style="@style/Card">
+    <TextView style="@style/SectionTitle" android:text="@string/section_about" />
+    <TextView style="@style/Body" android:text="@string/about_text" android:lineSpacingMultiplier="1.15" />
+</LinearLayout>

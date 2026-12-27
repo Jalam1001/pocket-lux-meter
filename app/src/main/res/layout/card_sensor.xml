@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/card_sensor" style="@style/Card">
+    <TextView style="@style/SectionTitle" android:text="@string/section_sensor" />
+    <LinearLayout android:id="@+id/row_sensor_choice"
+        android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:orientation="vertical" android:visibility="gone"
+        android:layout_marginBottom="8dp">
+        <TextView android:id="@+id/tv_sensor_count" style="@style/Label" />
+        <Spinner android:id="@+id/sp_sensor"
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:minHeight="48dp" android:popupBackground="@color/surface" />
+    </LinearLayout>
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal">
+        <TextView style="@style/InfoKey" android:text="@string/label_sensor_name" />
+        <TextView android:id="@+id/tv_sensor_name" style="@style/InfoValue" android:text="@string/no_value" />
+    </LinearLayout>
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal">
+        <TextView style="@style/InfoKey" android:text="@string/label_sensor_vendor" />
+        <TextView android:id="@+id/tv_sensor_vendor" style="@style/InfoValue" android:text="@string/no_value" />
+    </LinearLayout>
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal">
+        <TextView style="@style/InfoKey" android:text="@string/label_sensor_resolution" />
+        <TextView android:id="@+id/tv_sensor_resolution" style="@style/InfoValue" android:text="@string/no_value" />
+    </LinearLayout>
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal">
+        <TextView style="@style/InfoKey" android:text="@string/label_sensor_range" />
+        <TextView android:id="@+id/tv_sensor_range" style="@style/InfoValue" android:text="@string/no_value" />
+    </LinearLayout>
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal">
+        <TextView style="@style/InfoKey" android:text="@string/label_sensor_version" />
+        <TextView android:id="@+id/tv_sensor_version" style="@style/InfoValue" android:text="@string/no_value" />
+    </LinearLayout>
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal">
+        <TextView style="@style/InfoKey" android:text="@string/label_sensor_power" />
+        <TextView android:id="@+id/tv_sensor_power" style="@style/InfoValue" android:text="@string/no_value" />
+    </LinearLayout>
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal">
+        <TextView style="@style/InfoKey" android:text="@string/label_sensor_delay" />
+        <TextView android:id="@+id/tv_sensor_delay" style="@style/InfoValue" android:text="@string/no_value" />
+    </LinearLayout>
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal">
+        <TextView style="@style/InfoKey" android:text="@string/label_sensor_mode" />
+        <TextView android:id="@+id/tv_sensor_mode" style="@style/InfoValue" android:text="@string/no_value" />
+    </LinearLayout>
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal">
+        <TextView style="@style/InfoKey" android:text="@string/label_sensor_accuracy" />
+        <TextView android:id="@+id/tv_sensor_accuracy" style="@style/InfoValue" android:text="@string/no_value" />
+    </LinearLayout>
+</LinearLayout>

@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <dimen name="pad">16dp</dimen>
+    <dimen name="gap">12dp</dimen>
+    <dimen name="text_readout">76sp</dimen>
+    <dimen name="text_readout_unit">28sp</dimen>
+    <dimen name="text_title">22sp</dimen>
+    <dimen name="text_section">18sp</dimen>
+    <dimen name="text_value">24sp</dimen>
+    <dimen name="text_label">15sp</dimen>
+    <dimen name="text_body">16sp</dimen>
+    <dimen name="text_small">14sp</dimen>
+    <dimen name="text_graph">13sp</dimen>
+    <dimen name="button_height">56dp</dimen>
+    <dimen name="graph_height">230dp</dimen>
+</resources>

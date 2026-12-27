@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Portrait: one column. -->
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/scroll"
+    android:layout_width="match_parent" android:layout_height="match_parent"
+    android:fillViewport="true">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:orientation="vertical" android:padding="@dimen/pad">
+        <include layout="@layout/header" />
+        <include layout="@layout/card_no_sensor" />
+        <include layout="@layout/card_readout" />
+        <include layout="@layout/card_controls" />
+        <include layout="@layout/card_stats" />
+        <include layout="@layout/card_graph" />
+        <include layout="@layout/card_settings" />
+        <include layout="@layout/card_sensor" />
+        <include layout="@layout/card_about" />
+    </LinearLayout>
+</ScrollView>

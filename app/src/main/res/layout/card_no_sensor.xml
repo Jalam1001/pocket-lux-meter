@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/card_no_sensor" style="@style/Card" android:visibility="gone">
+    <TextView style="@style/SectionTitle" android:textColor="@color/warning"
+        android:text="@string/no_sensor_title" />
+    <TextView style="@style/Body" android:text="@string/no_sensor_body" />
+</LinearLayout>
