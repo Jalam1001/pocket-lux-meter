@@ -25,9 +25,15 @@ dump() {
   done
   rm -f "$OUT/$1.xml"; return 1
 }
-# Measuring keeps the screen on (FLAG_KEEP_SCREEN_ON); stopped clears it.
-# Read from the window manager, so it works on every Android version.
-screen_on_flag() { adb shell dumpsys window windows 2>/dev/null | tr -d '\r' | grep -A40 'org.pocketlab.luxmeter/org.pocketlab.luxmeter.MainActivity' | grep -q 'KEEP_SCREEN_ON'; }
+# Is the app's light sensor listener registered right now? Read from
+# Android's sensor service (its list of active connections), which works on
+# every Android version and does not depend on reading the screen.
+N=0
+sensor_active() {
+  N=$((N+1))
+  adb shell dumpsys sensorservice 2>/dev/null | tr -d '\r' > "$OUT/sensorservice_$N.txt"
+  awk '/active connections/{a=1} /[Pp]revious [Rr]egistrations|direct connections/{a=0} a' "$OUT/sensorservice_$N.txt" | grep -q 'org.pocketlab'
+}
 ui_check() { if [ -f "$OUT/$3.xml" ]; then check "$1" "$2"; else echo "NOT CHECKED  $1 (screen could not be read; see screenshot)" | tee -a "$R"; fi; }
 shot() { adb exec-out screencap -p > "$OUT/$1.png"; }
 txt() { python3 ci/ui.py text "$OUT/$1.xml" "$2" 2>/dev/null; }
@@ -67,7 +73,7 @@ sleep 2
 light 250; sleep 3
 dump m1; shot 02_measuring_250
 LUX1=$(txt m1 tv_lux); echo "display after light=250: $LUX1" >> "$R"
-check "Measuring is on (screen-on lock held)" "screen_on_flag"
+check "Measuring is on (light sensor in use)" "sensor_active"
 ui_check "Live lux shows emulator sensor value 250" "[ \"$LUX1\" = '250.0' ]" m1
 ui_check "State reads MEASURING · RECORDING" "[ \"$(txt m1 tv_state)\" = 'MEASURING · RECORDING' ]" m1
 light 800; sleep 4
@@ -80,13 +86,13 @@ ui_check "Minimum shows 250.0 lx" "[ \"$(txt m2 tv_min)\" = '250.0 lx' ]" m2
 # rotation while measuring
 adb shell settings put system user_rotation 1; sleep 4
 dump rot; shot 04_landscape_measuring
-check "Measuring continues after rotation to landscape (screen-on lock held)" "screen_on_flag"
+check "Measuring continues after rotation to landscape (light sensor in use)" "sensor_active"
 ui_check "State still MEASURING · RECORDING in landscape" "[ \"$(txt rot tv_state)\" = 'MEASURING · RECORDING' ]" rot
 adb shell settings put system user_rotation 0; sleep 4
 dump back
 tap back btn_stop; sleep 2
 dump stopped; shot 05_stopped
-check "Stop ends measuring (screen-on lock released)" "! screen_on_flag"
+check "Stop ends measuring (light sensor released)" "! sensor_active"
 ui_check "Stop returns to STOPPED" "[ \"$(txt stopped tv_state)\" = 'STOPPED' ]" stopped
 
 # CSV in Download/LuxMeter
@@ -111,8 +117,8 @@ check "First file unchanged by second run" "adb shell cat \"/sdcard/Download/Lux
 
 # leaving the app stops measuring
 dump s3; tap s3 btn_start; sleep 3
-check "Measuring again before leaving the app" "screen_on_flag"
-adb shell input keyevent KEYCODE_HOME
+check "Measuring again before leaving the app" "sensor_active"
+adb shell am start -W -a android.settings.SETTINGS >/dev/null 2>&1  # open another app
 # Android calls onStop only once the home screen is fully shown
 for i in $(seq 1 15); do
   adb shell dumpsys activity activities 2>/dev/null | tr -d '\r' | grep -E 'mResumedActivity|ResumedActivity:' | grep -q pocketlab || break
@@ -123,7 +129,7 @@ shot 06a_home_screen
 adb shell dumpsys activity activities 2>/dev/null | tr -d '\r' | grep -E 'ResumedActivity' > "$OUT/after_home_activity.txt"
 adb shell am start -n org.pocketlab.luxmeter/.MainActivity >/dev/null 2>&1; sleep 4
 dump home; shot 06_after_home
-check "Leaving the app stops measuring" "! screen_on_flag"
+check "Leaving the app stops measuring (light sensor released)" "! sensor_active"
 ui_check "App says why measuring stopped" "[ \"$(txt home tv_state)\" = 'STOPPED' ] && grep -q 'left the screen' '$OUT/home.xml'" home
 check "CSV of that run ends with the stop reason" "adb shell 'cat /sdcard/Download/LuxMeter/*.csv' | grep -q 'stopped: .*(Measuring stopped because the app left the screen.)'"
 
