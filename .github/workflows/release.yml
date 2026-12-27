@@ -1,0 +1,48 @@
+name: Release assets
+
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Release tag to attach assets to
+        required: true
+
+permissions:
+  contents: write
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  assets:
+    runs-on: ubuntu-24.04
+    env:
+      TAG: ${{ github.event.release.tag_name || inputs.tag }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ env.TAG }}
+      - name: Package the tested APK
+        run: |
+          V="${TAG#v}"
+          mkdir -p dist
+          # The APK that was tested on the emulators, unchanged: a versioned
+          # name and a fixed name for the releases/latest/download link.
+          cp "apk/PocketLuxMeter-v${V}.apk" "dist/PocketLuxMeter-v${V}.apk"
+          cp "apk/PocketLuxMeter-v${V}.apk" dist/PocketLuxMeter.apk
+          "$ANDROID_HOME"/build-tools/$(ls "$ANDROID_HOME"/build-tools | sort -V | tail -1)/apksigner verify --print-certs "dist/PocketLuxMeter-v${V}.apk" | tee dist/APK-SIGNATURE.txt
+          cp "docs/VERIFICATION-${V}.md" dist/ 2>/dev/null || true
+          (cd dist && sha256sum * > SHA256SUMS.txt)
+          ls -la dist
+      - name: Attach to release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if ! gh release view "$TAG" --repo "${{ github.repository }}" >/dev/null 2>&1; then
+            echo "No release named $TAG: dry run, nothing attached."; exit 0
+          fi
+          gh release upload "$TAG" dist/* --clobber --repo "${{ github.repository }}"
+          if [ -f "docs/releases/${TAG}.md" ]; then gh release edit "$TAG" --notes-file "docs/releases/${TAG}.md" --repo "${{ github.repository }}"; fi
