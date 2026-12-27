@@ -9,8 +9,63 @@ keystore so later versions install over v0.1.
 
 ## What was tested, and how
 
-Environment: Linux cloud computer, no Android emulator and no phone. No KVM
-and no access to Google's SDK download server, so an emulator could not run.
+Two kinds of testing were done: Android emulators in GitHub Actions
+(section A) and JVM tests on Android framework code (section B). Nothing was
+run on a physical phone or tablet.
+
+## A. Android emulators (GitHub Actions run 52047702104, commit 30a6927)
+
+The committed APK (apk/PocketLuxMeter-v0.1.apk, the same file as above) was
+installed on four Android emulators and driven with real taps by
+ci/emulator-test.sh. Light values were set through the EMULATOR'S VIRTUAL
+LIGHT SENSOR ("Goldfish Light sensor", 0 to 40000 lx), not real light.
+Evidence (screenshots, screen dumps, CSV files, logs) is on the ci-evidence
+branch.
+
+Emulators: Android 8.0 (API 26), Android 10 (API 29), Android 14 (API 34),
+Android 15 (API 35); Pixel 6 profile, x86_64.
+
+Script result: 0 FAIL on all four. Android 14 and 15: 26 of 26 checks PASS.
+Android 8 and 10: 20 PASS and 6 screen-text checks NOT CHECKED by the script,
+because Android's screen-reading tool (uiautomator) could not read the screen
+while the values were updating on those versions.
+
+For those, I looked at the screenshots myself:
+- Android 8 portrait (03_measuring_800.png): MEASURING · RECORDING, 800.0 lx,
+  minimum 250.0 lx, maximum 800.0 lx, graph stepping from 250 to 800.
+- Android 10 portrait (03_measuring_800.png): the same values.
+- Android 10 landscape (04_landscape_measuring.png): two-column layout,
+  still measuring, 800.0 lx, minimum 250.0 lx, maximum 800.0 lx.
+- Android 8 landscape: NOT TESTED. The emulator did not rotate (its
+  04_landscape_measuring.png is still portrait), so the rotation check on
+  Android 8 proves nothing.
+
+Checked on the emulators:
+- APK installs and opens without a crash: PASS on all four.
+- Light sensor found, with name, manufacturer and range shown
+  ("Goldfish Light sensor", "The Android Open Source Project",
+  "0 to 40000 lx"): PASS on all four.
+- Live lux follows the sensor (set to 250, then 800): PASS on 14 and 15 by
+  script; 800.0 seen in the Android 8 and 10 screenshots.
+- Minimum 250.0 lx and maximum 800.0 lx: PASS on 14 and 15 by script; seen in
+  the Android 8 and 10 screenshots.
+- Start registers the light sensor, Stop releases it (read from Android's
+  sensor service): PASS on all four.
+- Rotation to landscape keeps measuring: PASS on 10, 14 and 15; NOT TESTED
+  on 8 (no rotation happened).
+- Real CSV saving through Android's own storage in Download/LuxMeter/: PASS
+  on all four (Android 8 with the storage permission granted at install by
+  the test, Android 10, 14 and 15 through MediaStore). Header present, 33 to
+  146 data rows at 1 s, rows with 250 and 800 lx, sensor name in metadata.
+- A second recording is a new file and the first file is unchanged: PASS on
+  all four.
+- Opening another app stops measuring and releases the sensor; on return the
+  app says why, and the CSV ends with the reason: PASS on all four.
+- No crash in Android's crash log: PASS on all four.
+
+## B. JVM tests on Android framework code
+
+Environment: Linux cloud computer.
 
 Testing used Robolectric 4.18.1, which runs the app's own code on real
 Android framework builds on the computer. Framework builds used: API 26
@@ -25,7 +80,8 @@ Limits of this method, stated plainly:
 - Android's MediaStore (Download folder) and the system folder picker were
   replaced by stand-ins in the tests. The tests prove how the app calls them,
   not how a real phone's storage behaves.
-- Nothing was installed or run on a phone or tablet.
+- Section A covers real installs, real storage and the system sensor path on
+  emulators; this section covers the calculations and edge cases.
 
 Result: 188 test runs, 188 PASS, 0 FAIL (command: tools/test.sh).
 
@@ -76,8 +132,11 @@ Expected vs actual. PASS = verified by a test run on the framework builds above.
 
 - Installing and running on a real phone or tablet (OnePlus 8 Pro, Galaxy S26,
   Galaxy Tab A9/A9+). This is the first thing to check.
-- Real light sensor readings and their accuracy.
-- Real MediaStore saving to Download/LuxMeter/ and the real folder picker.
+- Real light, and the accuracy of any phone's sensor.
+- The real system folder picker ("Choose folder"): only a stand-in in B.
+- Export to a real receiving app: only the share request is checked in B.
+- Landscape on Android 8 (see A).
+- Android 16 on an emulator: only section B.
 - Battery use on a device.
 
 ## Device-specific limitations (documented in the app)
