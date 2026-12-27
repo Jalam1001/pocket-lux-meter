@@ -1,0 +1,7 @@
+Starting: Intent { cmp=org.pocketlab.luxmeter/.MainActivity }
+Status: ok
+Activity: org.pocketlab.luxmeter/.MainActivity
+ThisTime: 788
+TotalTime: 788
+WaitTime: 802
+Complete

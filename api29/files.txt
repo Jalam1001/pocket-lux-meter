@@ -1,0 +1,2 @@
+total 16
+-rw-rw---- 1 root sdcard_rw 10719 2026-12-27 03:05 LuxMeter_20261227_030242.csv

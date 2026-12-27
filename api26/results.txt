@@ -1,0 +1,35 @@
+PASS  APK installs (adb install, runtime permissions granted)
+PASS  App opens without crash
+sensor vendor shown: The Android Open Source Project
+sensor range shown: 0 to 40000 lx
+sensor name shown: Goldfish Light sensor
+PASS  Light sensor detected and its name shown
+PASS  State reads STOPPED before Start
+display after light=250: 
+PASS  Measuring is on (light sensor in use)
+NOT CHECKED  Live lux shows emulator sensor value 250 (screen could not be read; see screenshot)
+NOT CHECKED  State reads MEASURING · RECORDING (screen could not be read; see screenshot)
+display after light=800: 
+NOT CHECKED  Live lux follows change to 800 (screen could not be read; see screenshot)
+NOT CHECKED  Maximum shows 800.0 lx (screen could not be read; see screenshot)
+NOT CHECKED  Minimum shows 250.0 lx (screen could not be read; see screenshot)
+PASS  Measuring continues after rotation to landscape (light sensor in use)
+NOT CHECKED  State still MEASURING · RECORDING in landscape (screen could not be read; see screenshot)
+PASS  Stop ends measuring (light sensor released)
+PASS  Stop returns to STOPPED
+csv file: LuxMeter_20261227_030235.csv
+PASS  CSV file created in Download/LuxMeter/
+csv data rows: 140
+PASS  CSV has header line
+PASS  CSV has at least 10 rows at 1 s interval
+PASS  CSV rows contain 250 and 800 lx
+PASS  CSV records the sensor name
+csv files after second run: 2
+PASS  Second recording is a new file (nothing overwritten)
+PASS  First file unchanged by second run
+PASS  Measuring again before leaving the app
+PASS  Leaving the app stops measuring (light sensor released)
+PASS  App says why measuring stopped
+PASS  CSV of that run ends with the stop reason
+PASS  No crash in the crash log
+failures: 0

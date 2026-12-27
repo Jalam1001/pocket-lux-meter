@@ -1,0 +1,133 @@
+Sensor Device:
+Total 10 h/w sensors, 10 running:
+0x00000000) active-count = 1; sampling_period(ms) = {66.7}, selected = 66.67 ms; batching_period(ms) = {100.0}, selected = 100.00 ms
+0x00000006) active-count = 1; sampling_period(ms) = {200.0}, selected = 200.00 ms; batching_period(ms) = {0.0}, selected = 0.00 ms
+Sensor List:
+0000000000) Goldfish 3-axis Accelerometer | The Android Open Source Project | ver: 1 | type: android.sensor.accelerometer(1) | perm: n/a
+	continuous | minRate=2.00Hz | maxRate=100.00Hz | no batching | non-wakeUp | 
+0x00000001) Goldfish 3-axis Gyroscope | The Android Open Source Project | ver: 1 | type: android.sensor.gyroscope(4) | perm: n/a
+	continuous | minRate=2.00Hz | maxRate=100.00Hz | no batching | non-wakeUp | 
+0x00000002) Goldfish 3-axis Magnetic field sensor | The Android Open Source Project | ver: 1 | type: android.sensor.magnetic_field(2) | perm: n/a
+	continuous | minRate=2.00Hz | maxRate=100.00Hz | no batching | non-wakeUp | 
+0x00000003) Goldfish Orientation sensor | The Android Open Source Project | ver: 1 | type: android.sensor.orientation(3) | perm: n/a
+	continuous | minRate=2.00Hz | maxRate=100.00Hz | no batching | non-wakeUp | 
+0x00000004) Goldfish Ambient Temperature sensor | The Android Open Source Project | ver: 1 | type: android.sensor.ambient_temperature(13) | perm: n/a
+	on-change | minRate=2.00Hz | maxRate=100.00Hz | no batching | non-wakeUp | 
+0x00000005) Goldfish Proximity sensor | The Android Open Source Project | ver: 1 | type: android.sensor.proximity(8) | perm: n/a
+	on-change | minRate=2.00Hz | maxRate=100.00Hz | no batching | wakeUp | 
+0x00000006) Goldfish Light sensor     | The Android Open Source Project | ver: 1 | type: android.sensor.light(5) | perm: n/a
+	on-change | minRate=2.00Hz | maxRate=100.00Hz | no batching | non-wakeUp | 
+0x00000007) Goldfish Pressure sensor  | The Android Open Source Project | ver: 1 | type: android.sensor.pressure(6) | perm: n/a
+	continuous | minRate=2.00Hz | maxRate=100.00Hz | no batching | non-wakeUp | 
+0x00000008) Goldfish Humidity sensor  | The Android Open Source Project | ver: 1 | type: android.sensor.relative_humidity(12) | perm: n/a
+	on-change | minRate=2.00Hz | maxRate=100.00Hz | no batching | non-wakeUp | 
+0x00000009) Goldfish 3-axis Magnetic field sensor (uncalibrated) | The Android Open Source Project | ver: 1 | type: android.sensor.magnetic_field_uncalibrated(14) | perm: n/a
+	continuous | minRate=2.00Hz | maxRate=100.00Hz | no batching | non-wakeUp | 
+0x5f636779) Corrected Gyroscope Sensor | AOSP            | ver: 1 | type: android.sensor.gyroscope(4) | perm: n/a
+	continuous | maxDelay=0us | maxRate=100.00Hz | no batching | non-wakeUp | 
+0x5f676172) Game Rotation Vector Sensor | AOSP            | ver: 3 | type: android.sensor.game_rotation_vector(15) | perm: n/a
+	continuous | maxDelay=0us | maxRate=100.00Hz | no batching | non-wakeUp | 
+0x5f676273) Gyroscope Bias (debug)    | AOSP            | ver: 1 | type: android.sensor.accelerometer(1) | perm: n/a
+	continuous | maxDelay=0us | maxRate=100.00Hz | no batching | non-wakeUp | 
+0x5f67656f) GeoMag Rotation Vector Sensor | AOSP            | ver: 3 | type: android.sensor.geomagnetic_rotation_vector(20) | perm: n/a
+	continuous | maxDelay=0us | maxRate=100.00Hz | no batching | non-wakeUp | 
+0x5f677276) Gravity Sensor            | AOSP            | ver: 3 | type: android.sensor.gravity(9) | perm: n/a
+	continuous | maxDelay=0us | maxRate=100.00Hz | no batching | non-wakeUp | 
+0x5f6c696e) Linear Acceleration Sensor | AOSP            | ver: 3 | type: android.sensor.linear_acceleration(10) | perm: n/a
+	continuous | maxDelay=0us | maxRate=100.00Hz | no batching | non-wakeUp | 
+0x5f726f76) Rotation Vector Sensor    | AOSP            | ver: 3 | type: android.sensor.rotation_vector(11) | perm: n/a
+	continuous | maxDelay=0us | maxRate=100.00Hz | no batching | non-wakeUp | 
+0x5f797072) Orientation Sensor        | AOSP            | ver: 1 | type: android.sensor.orientation(3) | perm: n/a
+	continuous | maxDelay=0us | maxRate=100.00Hz | no batching | non-wakeUp | 
+Fusion States:
+9-axis fusion disabled (0 clients), gyro-rate= 200.00Hz, q=< 0, 0, 0, 0 > (0), b=< 0, 0, 0 >
+game fusion(no mag) disabled (0 clients), gyro-rate= 200.00Hz, q=< 0, 0, 0, 0 > (0), b=< 0, 0, 0 >
+geomag fusion (no gyro) disabled (0 clients), gyro-rate= 200.00Hz, q=< 0, 0, 0, 0 > (0), b=< 0, 0, 0 >
+Recent Sensor events:
+Goldfish Light sensor: last 10 events
+	 1 (ts=235.063810157, wall=03:05:38.463) 800.00, 0.00, 0.00, 
+	 2 (ts=235.263820984, wall=03:05:38.664) 800.00, 0.00, 0.00, 
+	 3 (ts=235.463815497, wall=03:05:38.863) 800.00, 0.00, 0.00, 
+	 4 (ts=235.663814505, wall=03:05:39.063) 800.00, 0.00, 0.00, 
+	 5 (ts=235.863809469, wall=03:05:39.263) 800.00, 0.00, 0.00, 
+	 6 (ts=236.063807838, wall=03:05:39.463) 800.00, 0.00, 0.00, 
+	 7 (ts=236.263815580, wall=03:05:39.663) 800.00, 0.00, 0.00, 
+	 8 (ts=236.463811464, wall=03:05:39.863) 800.00, 0.00, 0.00, 
+	 9 (ts=236.663808109, wall=03:05:40.063) 800.00, 0.00, 0.00, 
+	10 (ts=236.863820278, wall=03:05:40.263) 800.00, 0.00, 0.00, 
+Goldfish 3-axis Accelerometer: last 50 events
+	 1 (ts=227.342838408, wall=03:05:30.742) 0.00, 9.78, 0.81, 
+	 2 (ts=227.542826785, wall=03:05:30.942) 0.00, 9.78, 0.81, 
+	 3 (ts=227.742815634, wall=03:05:31.142) 0.00, 9.78, 0.81, 
+	 4 (ts=227.942836020, wall=03:05:31.342) 0.00, 9.78, 0.81, 
+	 5 (ts=228.142826492, wall=03:05:31.542) 0.00, 9.78, 0.81, 
+	 6 (ts=228.342817122, wall=03:05:31.742) 0.00, 9.78, 0.81, 
+	 7 (ts=228.542833140, wall=03:05:31.942) 0.00, 9.78, 0.81, 
+	 8 (ts=228.742836561, wall=03:05:32.142) 0.00, 9.78, 0.81, 
+	 9 (ts=228.942826452, wall=03:05:32.342) 0.00, 9.78, 0.81, 
+	10 (ts=229.142835100, wall=03:05:32.542) 0.00, 9.78, 0.81, 
+	11 (ts=229.342824659, wall=03:05:32.742) 0.00, 9.78, 0.81, 
+	12 (ts=229.542812727, wall=03:05:32.942) 0.00, 9.78, 0.81, 
+	13 (ts=229.742836618, wall=03:05:33.142) 0.00, 9.78, 0.81, 
+	14 (ts=229.942826058, wall=03:05:33.342) 0.00, 9.78, 0.81, 
+	15 (ts=230.142811487, wall=03:05:33.542) 0.00, 9.78, 0.81, 
+	16 (ts=230.342831193, wall=03:05:33.742) 0.00, 9.78, 0.81, 
+	17 (ts=230.519907535, wall=03:05:33.920) 0.00, 9.78, 0.81, 
+	18 (ts=230.719812611, wall=03:05:34.119) 0.00, 9.78, 0.81, 
+	19 (ts=230.919810090, wall=03:05:34.319) 0.00, 9.78, 0.81, 
+	20 (ts=231.119808929, wall=03:05:34.519) 0.00, 9.78, 0.81, 
+	21 (ts=231.319810192, wall=03:05:34.719) 0.00, 9.78, 0.81, 
+	22 (ts=231.519808991, wall=03:05:34.919) 0.00, 9.78, 0.81, 
+	23 (ts=231.719810383, wall=03:05:35.119) 0.00, 9.78, 0.81, 
+	24 (ts=231.919813910, wall=03:05:35.319) 0.00, 9.78, 0.81, 
+	25 (ts=232.119822544, wall=03:05:35.519) 0.00, 9.78, 0.81, 
+	26 (ts=232.320372452, wall=03:05:35.723) 0.00, 9.78, 0.81, 
+	27 (ts=232.519813060, wall=03:05:35.919) 0.00, 9.78, 0.81, 
+	28 (ts=232.719815765, wall=03:05:36.119) 0.00, 9.78, 0.81, 
+	29 (ts=232.919813603, wall=03:05:36.319) 0.00, 9.78, 0.81, 
+	30 (ts=233.119813473, wall=03:05:36.519) 0.00, 9.78, 0.81, 
+	31 (ts=233.319812132, wall=03:05:36.719) 0.00, 9.78, 0.81, 
+	32 (ts=233.519812493, wall=03:05:36.919) 0.00, 9.78, 0.81, 
+	33 (ts=233.719811543, wall=03:05:37.119) 0.00, 9.78, 0.81, 
+	34 (ts=233.862761472, wall=03:05:37.264) 0.00, 9.78, 0.81, 
+	35 (ts=233.864210919, wall=03:05:37.265) 0.00, 9.78, 0.81, 
+	36 (ts=234.063816753, wall=03:05:37.463) 0.00, 9.78, 0.81, 
+	37 (ts=234.263813539, wall=03:05:37.663) 0.00, 9.78, 0.81, 
+	38 (ts=234.463814090, wall=03:05:37.863) 0.00, 9.78, 0.81, 
+	39 (ts=234.663810095, wall=03:05:38.063) 0.00, 9.78, 0.81, 
+	40 (ts=234.863808924, wall=03:05:38.263) 0.00, 9.78, 0.81, 
+	41 (ts=235.063810157, wall=03:05:38.463) 0.00, 9.78, 0.81, 
+	42 (ts=235.263820984, wall=03:05:38.664) 0.00, 9.78, 0.81, 
+	43 (ts=235.463815497, wall=03:05:38.863) 0.00, 9.78, 0.81, 
+	44 (ts=235.663814505, wall=03:05:39.063) 0.00, 9.78, 0.81, 
+	45 (ts=235.863809469, wall=03:05:39.263) 0.00, 9.78, 0.81, 
+	46 (ts=236.063807838, wall=03:05:39.463) 0.00, 9.78, 0.81, 
+	47 (ts=236.263815580, wall=03:05:39.663) 0.00, 9.78, 0.81, 
+	48 (ts=236.463811464, wall=03:05:39.863) 0.00, 9.78, 0.81, 
+	49 (ts=236.663808109, wall=03:05:40.063) 0.00, 9.78, 0.81, 
+	50 (ts=236.863820278, wall=03:05:40.263) 0.00, 9.78, 0.81, 
+Active sensors:
+Goldfish 3-axis Accelerometer (handle=0x00000000, connections=1)
+Goldfish Light sensor (handle=0x00000006, connections=1)
+Socket Buffer size = 39 events
+WakeLock Status: not held 
+Mode : NORMAL
+2 active connections
+Connection Number: 0 
+	Operating Mode: NORMAL
+	 com.android.server.policy.WindowOrientationListener | WakeLockRefCount 0 | uid 1000 | cache size 0 | max cache size 0
+	 Goldfish 3-axis Accelerometer 0x00000000 | status: active | pending flush events 0 
+Connection Number: 1 
+	Operating Mode: NORMAL
+	 org.pocketlab.instrument.light.LightInstrument | WakeLockRefCount 0 | uid 10065 | cache size 0 | max cache size 0
+	 Goldfish Light sensor 0x00000006 | status: active | pending flush events 0 
+0 direct connections
+Previous Registrations:
+03:05:37 + 0x00000006 pid= 2876 uid=10065 package=org.pocketlab.instrument.light.LightInstrument samplingPeriod=200000us batchingPeriod=0us
+03:05:33 - 0x00000006 pid= 2876 uid=10065 package=org.pocketlab.instrument.light.LightInstrument
+03:04:59 + 0x00000006 pid= 2876 uid=10065 package=org.pocketlab.instrument.light.LightInstrument samplingPeriod=200000us batchingPeriod=0us
+03:04:56 - 0x00000006 pid= 2876 uid=10065 package=org.pocketlab.instrument.light.LightInstrument
+03:02:35 + 0x00000006 pid= 2876 uid=10065 package=org.pocketlab.instrument.light.LightInstrument samplingPeriod=200000us batchingPeriod=0us
+03:02:11 + 0x00000000 pid= 1662 uid= 1000 package=com.android.server.policy.WindowOrientationListener samplingPeriod=66667us batchingPeriod=100000us
+03:02:08 - 0x00000000 pid= 1662 uid= 1000 package=com.android.server.policy.WindowOrientationListener
+03:02:04 + 0x00000000 pid= 1662 uid= 1000 package=com.android.server.policy.WindowOrientationListener samplingPeriod=66667us batchingPeriod=100000us

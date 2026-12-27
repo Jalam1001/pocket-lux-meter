@@ -1,0 +1,2 @@
+    topResumedActivity=ActivityRecord{cf212ff u0 com.android.settings/.homepage.SettingsHomepageActivity t9}
+  ResumedActivity: ActivityRecord{cf212ff u0 com.android.settings/.homepage.SettingsHomepageActivity t9}

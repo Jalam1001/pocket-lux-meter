@@ -1,0 +1,2 @@
+    mResumedActivity: ActivityRecord{a9f2676 u0 com.android.settings/.Settings t6}
+  ResumedActivity: ActivityRecord{a9f2676 u0 com.android.settings/.Settings t6}

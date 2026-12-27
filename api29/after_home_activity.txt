@@ -1,0 +1,3 @@
+    mResumedActivity: ActivityRecord{bdb2051 u0 com.android.settings/.homepage.SettingsHomepageActivity t7}
+ ResumedActivity:ActivityRecord{bdb2051 u0 com.android.settings/.homepage.SettingsHomepageActivity t7}
+  ResumedActivity: ActivityRecord{bdb2051 u0 com.android.settings/.homepage.SettingsHomepageActivity t7}

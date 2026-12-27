@@ -1,0 +1,2 @@
+total 8
+-rwxrwx--- 1 u0_a182 media_rw 3015 2026-12-27 03:03 LuxMeter_20261227_030301.csv

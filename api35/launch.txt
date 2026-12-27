@@ -1,0 +1,7 @@
+Starting: Intent { cmp=org.pocketlab.luxmeter/.MainActivity }
+Status: ok
+LaunchState: COLD
+Activity: org.pocketlab.luxmeter/.MainActivity
+TotalTime: 2103
+WaitTime: 2169
+Complete
