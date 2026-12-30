@@ -15,6 +15,7 @@ Date: 2026-12-30. Updated for the Start measuring button on the Source tab (his 
 
 | Suite | Local | GitHub Actions | Live site |
 |---|---|---|---|
+| Camera estimate on his Android phone (Chrome 159), his test | | | PASS |
 | Rust core unit tests | 5/5 PASS | 5/5 PASS | n/a |
 | WebAssembly core and JavaScript ports vs the Android app's Java code | 12/12 PASS | 12/12 PASS | n/a |
 | Browser tests (front page and web app) | 79/79 PASS | 79/79 PASS | 79/79 PASS |
@@ -130,11 +131,13 @@ Screenshots and a sample CSV from the live run are on the `web-evidence` branch.
 
 - Chrome 159 on Android: Source tab works; camera estimate available with "exposure lock works"; back camera with exposure 1/38373 s to 1 s and ISO 50 to 800; light sensor off (flag not turned on). On Measure the first version stopped at once with "The camera switched back to automatic exposure" and gave no reading.
 
-Fix (this report): the app now waits about 1.5 s after each exposure request before checking it, accepts a camera that reports matching exposure time and ISO even if it does not report the mode, sends white balance as a separate optional request, and asks twice more before giving up on the fixed exposure. If the camera still will not hold it, the estimate uses the exposure time and ISO the camera reports it chose itself, labelled "camera's own exposure" and noted in the CSV; if the camera reports neither, the app says so and shows no number. A camera log is shown in Settings, Device details. The new stand-in cameras reproduce the phone's behaviour (late report, never manual, request refused, no values reported); the previous version fails the "never manual" check. Not yet retested on his phone.
+Fix (this report): the app now waits about 1.5 s after each exposure request before checking it, accepts a camera that reports matching exposure time and ISO even if it does not report the mode, sends white balance as a separate optional request, and asks twice more before giving up on the fixed exposure. If the camera still will not hold it, the estimate uses the exposure time and ISO the camera reports it chose itself, labelled "camera's own exposure" and noted in the CSV; if the camera reports neither, the app says so and shows no number. A camera log is shown in Settings, Device details. The new stand-in cameras reproduce the phone's behaviour (late report, never manual, request refused, no values reported); the previous version fails the "never manual" check. 
+
+Retest after the fix, 2026-12-30 20:50 UTC, on his Android phone in Chrome 159: PASS. His words: "Yes it worked" (camera estimate shows a reading after Start measuring). This was his own test on real hardware; I did not see the reading or which exposure mode the camera used.
 
 ## What was not tested
 
-- NOT TESTED on a real phone or tablet: real light sensor readings, Chrome's 50 lx rounding, real camera exposure lock, the accuracy of the camera estimate, installing the web app to the home screen, wake lock.
+- Real phone: the camera estimate worked on his phone (above). NOT TESTED on a real phone or tablet: the light sensor with the Chrome flag on, Chrome's 50 lx rounding, the accuracy of the camera estimate against a reference meter, installing the web app to the home screen, wake lock, the Tab A9+.
 - Sensor readings in the browser tests come from a test-only stand-in for AmbientLightSensor; camera frames come from a test-only stand-in camera (a grey canvas with phone-like exposure controls). The real APIs were checked only for: sensor switched off, sensor blocked, sensor on with no hardware, camera without exposure control.
 - The camera constant (4500) is a textbook value for an f/1.8 phone lens with a white diffuser; it is not measured. Readings are labelled as estimates.
 
