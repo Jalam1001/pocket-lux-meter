@@ -17,7 +17,7 @@ Date: 2026-12-30. Updated for the Start measuring button on the Source tab (his 
 |---|---|---|---|
 | Rust core unit tests | 5/5 PASS | 5/5 PASS | n/a |
 | WebAssembly core and JavaScript ports vs the Android app's Java code | 12/12 PASS | 12/12 PASS | n/a |
-| Browser tests (front page and web app) | 71/71 PASS | 71/71 PASS | 71/71 PASS |
+| Browser tests (front page and web app) | 79/79 PASS | 79/79 PASS | 79/79 PASS |
 | Android app identical to v0.1 (APK SHA-256 1f5321de…, app/, apk/, signing/ unchanged) | PASS | PASS | n/a |
 
 ## Version integrity
@@ -101,8 +101,16 @@ PASS | calibration hint is shown
 PASS | one calibration brings the estimate to the reference
 PASS | label changes to calibrated once
 PASS | in too much light the app steps down to the shortest exposure and lowest ISO, then shows no estimate
-PASS | if the camera leaves manual exposure, the app stops instead of guessing
+PASS | if the camera leaves manual exposure, the app asks again, then uses the exposure the camera reports and says so
 PASS | no script errors in the camera run
+PASS | phone camera "lateReport": estimate about 489 lx with the fixed exposure
+PASS | phone camera "lateReport": no script errors
+PASS | phone camera "neverManual": estimate about 491 lx with the camera's own exposure, labelled
+PASS | phone camera "neverManual": no script errors
+PASS | phone camera "reject": estimate about 491 lx with the camera's own exposure, labelled
+PASS | phone camera "reject": no script errors
+PASS | phone camera "noValues": no estimate and a plain reason
+PASS | phone camera "noValues": no script errors
 PASS | tablet landscape: side rail and two columns
 PASS | tablet: no sideways scrolling
 PASS | web app opens with no network after the first visit
@@ -120,7 +128,9 @@ Screenshots and a sample CSV from the live run are on the `web-evidence` branch.
 
 ## On his phone (reported from his screenshot, not run by me)
 
-- Chrome 159 on Android: Source tab works; camera estimate available with "exposure lock works"; back camera with exposure 1/38373 s to 1 s and ISO 50 to 800; light sensor off (flag not turned on). A lux reading on the phone has not been reported yet.
+- Chrome 159 on Android: Source tab works; camera estimate available with "exposure lock works"; back camera with exposure 1/38373 s to 1 s and ISO 50 to 800; light sensor off (flag not turned on). On Measure the first version stopped at once with "The camera switched back to automatic exposure" and gave no reading.
+
+Fix (this report): the app now waits about 1.5 s after each exposure request before checking it, accepts a camera that reports matching exposure time and ISO even if it does not report the mode, sends white balance as a separate optional request, and asks twice more before giving up on the fixed exposure. If the camera still will not hold it, the estimate uses the exposure time and ISO the camera reports it chose itself, labelled "camera's own exposure" and noted in the CSV; if the camera reports neither, the app says so and shows no number. A camera log is shown in Settings, Device details. The new stand-in cameras reproduce the phone's behaviour (late report, never manual, request refused, no values reported); the previous version fails the "never manual" check. Not yet retested on his phone.
 
 ## What was not tested
 

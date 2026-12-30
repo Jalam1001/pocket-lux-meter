@@ -65,11 +65,19 @@ const SENSOR_STANDIN = () => {
   window.__standin.initial = 120;
 };
 
-// Test-only stand-in camera: a canvas stream with the exposure controls of a phone camera.
+// Test-only stand-in camera: a canvas stream with the exposure controls of a
+// phone camera. window.__cam.behavior reproduces what phones do:
+//   normal        holds the fixed exposure and reports it
+//   lateReport    reports "continuous" for 1 s after each request, then manual
+//   neverManual   accepts the request but stays automatic, reporting its own
+//                 exposure (83 = 1/120 s) and ISO 200 (as on Javed's phone)
+//   noValues      stays automatic and reports no exposure time or ISO
+//   reject        refuses the request, stays automatic, reports its own values
 const CAMERA_STANDIN = () => {
   const cv = document.createElement("canvas"); cv.width = 160; cv.height = 120;
   const g = cv.getContext("2d");
-  window.__cam = { level: 118, applied: [], settings: { exposureMode: "continuous", exposureTime: 333, iso: 400 } };
+  const auto = { exposureMode: "continuous", exposureTime: 83, iso: 200 };
+  window.__cam = { level: 118, applied: [], behavior: "normal", at: 0, settings: { ...auto } };
   const paint = () => { const l = window.__cam.level; g.fillStyle = `rgb(${l},${l},${l})`; g.fillRect(0, 0, 160, 120); };
   paint(); setInterval(paint, 50);
   navigator.mediaDevices.getUserMedia = async () => {
@@ -77,8 +85,19 @@ const CAMERA_STANDIN = () => {
     const t = stream.getVideoTracks()[0];
     Object.defineProperty(t, "label", { value: "stand-in back camera" });
     t.getCapabilities = () => ({ exposureMode: ["continuous", "manual"], exposureTime: { min: 1, max: 10000, step: 1 }, iso: { min: 50, max: 3200, step: 1 }, whiteBalanceMode: ["continuous", "manual"], colorTemperature: { min: 2500, max: 7500, step: 1 } });
-    t.getSettings = () => ({ ...window.__cam.settings });
-    t.applyConstraints = async (c) => { const a = c.advanced[0]; window.__cam.applied.push(a); Object.assign(window.__cam.settings, { exposureMode: a.exposureMode, exposureTime: a.exposureTime, iso: a.iso }); };
+    t.getSettings = () => {
+      const c = window.__cam;
+      if (c.behavior === "noValues") return { exposureMode: "continuous" };
+      if (c.behavior === "neverManual" || c.behavior === "reject") return { ...auto };
+      if (c.behavior === "lateReport" && performance.now() - c.at < 1000) return { ...c.settings, exposureMode: "continuous" };
+      return { ...c.settings };
+    };
+    t.applyConstraints = async (c) => {
+      const a = c.advanced[0]; const cam = window.__cam;
+      if (cam.behavior === "reject" && "exposureMode" in a) throw new DOMException("not supported", "OverconstrainedError");
+      cam.applied.push(a); cam.at = performance.now();
+      for (const k of ["exposureMode", "exposureTime", "iso"]) if (a[k] !== undefined) cam.settings[k] = a[k];
+    };
     return stream;
   };
 };
@@ -268,11 +287,41 @@ try {
     const ap = await p.evaluate(() => window.__cam.applied.map(x => [x.exposureTime, x.iso]));
     const last = ap[ap.length - 1];
     check("in too much light the app steps down to the shortest exposure and lowest ISO, then shows no estimate", last[0] === 1 && last[1] === 50, JSON.stringify(last));
-    // Camera switching to auto stops the estimate
-    await p.evaluate(() => { window.__cam.level = 118; window.__cam.settings.exposureMode = "continuous"; });
-    await p.waitForFunction(() => /automatic exposure/.test(document.getElementById("msg").textContent), null, { timeout: 5000 });
-    check("if the camera leaves manual exposure, the app stops instead of guessing", (await text(p, "#state")) === "STOPPED");
+    // The camera leaves manual exposure: two more requests, then its own exposure.
+    await p.evaluate(() => { window.__cam.level = 118; window.__cam.behavior = "neverManual"; });
+    await p.waitForFunction(() => /would not keep a fixed exposure/.test(document.getElementById("msg").textContent), null, { timeout: 15000 });
+    await p.waitForTimeout(800);
+    check("if the camera leaves manual exposure, the app asks again, then uses the exposure the camera reports and says so",
+      (await text(p, "#state")).startsWith("MEASURING") && /camera's own exposure 1\/120 s, ISO 200/.test(await text(p, "#note")), await text(p, "#note"));
     check("no script errors in the camera run", errs.length === 0, errs.join(" | "));
+    await b.close();
+  }
+
+  // ---------------- cameras that behave like real phones ----------------
+  for (const [beh, expect] of [["lateReport", "fixed"], ["neverManual", "auto"], ["reject", "auto"], ["noValues", "none"]]) {
+    const b = await launch();
+    const ctx = await b.newContext(PHONE);
+    await ctx.addInitScript(CAMERA_STANDIN);
+    await ctx.addInitScript((x) => { window.__behavior = x; }, beh);
+    const p = await ctx.newPage(); const errs = errorsOf(p);
+    await p.goto(base + "app/"); await ready(p);
+    await p.evaluate(() => { window.__cam.behavior = window.__behavior; });
+    await tab(p, "source"); await p.click("#camcheck");
+    await p.waitForFunction(() => /exposure lock works/.test(document.getElementById("camera-state").textContent));
+    await p.click("#gomeasure");
+    if (expect === "none") {
+      await p.waitForFunction(() => /does not report the exposure/.test(document.getElementById("msg").textContent), null, { timeout: 15000 }).catch(() => {});
+      check(`phone camera "${beh}": no estimate and a plain reason`, (await text(p, "#lux")) === "–" && /does not report the exposure/.test(await text(p, "#msg")), await text(p, "#msg"));
+    } else {
+      await p.waitForFunction(() => !!document.querySelector("#lux .approx"), null, { timeout: 15000 }).catch(() => {});
+      const got = parseFloat((await text(p, "#lux")).replace("≈", "").trim());
+      const want = expect === "fixed" ? 4500 * 0.18116 / ((10000 / 60) / 10000 * 100) : 4500 * 0.18116 / (83 / 10000 * 200);
+      const note = await text(p, "#note");
+      check(`phone camera "${beh}": estimate about ${want.toFixed(0)} lx with ${expect === "fixed" ? "the fixed exposure" : "the camera's own exposure, labelled"}`,
+        Math.abs(got - want) / want < 0.01 && (expect === "fixed" ? !/own exposure/.test(note) : /camera's own exposure/.test(note)), `${got} | ${note}`);
+    }
+    check(`phone camera "${beh}": no script errors`, errs.length === 0, errs.join(" | "));
+    if (beh === "neverManual") await p.screenshot({ path: `${OUT}shots/app-measure-camera-own-exposure-phone.png`, fullPage: true });
     await b.close();
   }
 

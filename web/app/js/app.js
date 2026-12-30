@@ -64,11 +64,16 @@ async function start() {
         onReading: (lux) => onReading(lux),
         onStatus: (info) => { S.camInfo = info; renderCamStatus(); },
         onError: (why) => stop(why),
+        onMode: (mode, reason) => {
+          setMessage("The camera would not keep a fixed exposure (" + reason + "), so the estimate now uses the exposure the camera chooses itself. This is rougher.");
+          if (S.rec) S.rec.meta.push(["camera_exposure", "automatic: " + reason + "; lux_raw uses the exposure time and ISO the camera reported"]);
+          render();
+        },
       });
       $("camview").hidden = false;
       await S.cam.start();
       S.camera = { ...S.camera, checked: true, ok: true, why: "", caps: S.cam.caps, label: S.cam.track ? S.cam.track.label : S.camera.label };
-      S.stopFn = () => { S.cam && S.cam.stop(); S.cam = null; };
+      S.stopFn = () => { if (S.cam) { S.camDiag = S.cam.diag.slice(); S.cam.stop(); } S.cam = null; };
     }
   } catch (e) {
     if (S.cam) { S.cam.stop(); S.cam = null; }
@@ -198,7 +203,8 @@ function render() {
   else if (src === "sensor") note = (S.settings.factor === 1 ? "UNCALIBRATED" : `CALIBRATED ×${S.settings.factor}`) + " · browser rounds to 50 lx steps";
   else {
     const ci = S.camInfo;
-    note = "ESTIMATE · " + (S.settings.camConstant ? "CALIBRATED ONCE" : "NOT CALIBRATED") + (ci && S.measuring ? ` · camera ${formatExposure(ci.exposureS)}, ISO ${Math.round(ci.iso)}` : "");
+    note = "ESTIMATE · " + (S.settings.camConstant ? "CALIBRATED ONCE" : "NOT CALIBRATED")
+      + (ci && S.measuring && ci.exposureS > 0 ? ` · ${ci.mode === "auto" ? "camera's own exposure" : "camera"} ${formatExposure(ci.exposureS)}, ISO ${Math.round(ci.iso)}` : "");
   }
   $("note").textContent = note;
   const n = core.count() > 0 || core.covered(t) > 0;
@@ -223,8 +229,11 @@ function render() {
 
 function renderCamStatus() {
   const ci = S.camInfo; if (!ci) return;
-  const st = { adjusting: "Adjusting exposure…", "too-bright": "Too bright for the camera at its shortest exposure: no estimate.", "too-dark": "Too dark for the camera at its longest exposure: no estimate.", ok: "Estimate running." }[ci.state] || "";
-  $("camstat").textContent = `${st} Exposure ${formatExposure(ci.exposureS)}, ISO ${Math.round(ci.iso)}, picture brightness ${(ci.y * 100).toFixed(1)} %` + (ci.clipped > 0 ? `, ${(ci.clipped * 100).toFixed(1)} % of pixels at full white` : "") + ".";
+  const st = { adjusting: "Adjusting exposure…", "too-bright": "Too bright for the camera: no estimate.", "too-dark": "Too dark for the camera: no estimate.", "no-settings": "The camera is not reporting its exposure: no estimate.", ok: "Estimate running." }[ci.state] || "";
+  const r = ci.reported || {};
+  $("camstat").textContent = `${st} ${ci.mode === "auto" ? "Camera's own exposure" : "Fixed exposure"} ${ci.exposureS > 0 ? formatExposure(ci.exposureS) : "?"}, ISO ${ci.iso > 0 ? Math.round(ci.iso) : "?"}, picture brightness ${(ci.y * 100).toFixed(1)} %`
+    + (ci.clipped > 0 ? `, ${(ci.clipped * 100).toFixed(1)} % of pixels at full white` : "")
+    + `. Camera reports: mode ${r.mode || "none"}, exposure ${r.exposureTime ?? "none"}, ISO ${r.iso ?? "none"}.`;
 }
 
 function renderSource() {
@@ -284,6 +293,8 @@ function renderDetails() {
     items.push(["Exposure range", `${formatExposure(c.caps.exposureTime.min / 10000)} to ${formatExposure(c.caps.exposureTime.max / 10000)}`]);
     items.push(["ISO range", `${c.caps.iso.min} to ${c.caps.iso.max}`]);
   }
+  const dg = (S.cam && S.cam.diag) || S.camDiag;
+  if (dg && dg.length) items.push(["Camera log", dg.join(" | ")]);
   items.push(["Camera constant", String(camConstant())], ["Wake lock", navigator.wakeLock ? "available" : "not available"], ["App", APP_VERSION]);
   const dl = document.createElement("dl");
   for (const [k, v] of items) { const dt = document.createElement("dt"); dt.textContent = k; const dd = document.createElement("dd"); dd.textContent = v; dl.append(dt, dd); }
