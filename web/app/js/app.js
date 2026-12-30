@@ -245,6 +245,10 @@ function renderSource() {
   rs.checked = S.settings.source === "sensor";
   rc.checked = S.settings.source === "camera";
   $("camcheck").disabled = camNoApi || S.measuring;
+  const usable = (S.settings.source === "sensor" && se.state === "available") || (S.settings.source === "camera" && !camNoApi && ca.ok !== false);
+  const go = $("gomeasure");
+  go.hidden = !usable;
+  go.textContent = S.measuring ? "Measuring: show the reading" : "Start measuring";
   $("recheck").disabled = S.measuring;
   const b = browserName();
   $("browserinfo").textContent = `This browser: ${b.name}. Light sensor: ${label}. Camera: ${camNoApi ? "no access" : !ca.checked ? "not checked" : ca.ok ? `${ca.label}, exposure ${formatExposure(ca.caps.exposureTime.min / 10000)} to ${formatExposure(ca.caps.exposureTime.max / 10000)}, ISO ${ca.caps.iso.min} to ${ca.caps.iso.max}` : "cannot fix the exposure"}.`;
@@ -325,6 +329,7 @@ function download(r) {
 function bind() {
   document.querySelectorAll(".tab").forEach(t => t.addEventListener("click", () => showTab(t.dataset.tab)));
   $("start").onclick = start;
+  $("gomeasure").onclick = () => { showTab("measure"); if (!S.measuring) start(); };
   $("stop").onclick = () => stop();
   $("reset").onclick = reset;
   document.querySelectorAll('input[name="src"]').forEach(r => r.addEventListener("change", () => {

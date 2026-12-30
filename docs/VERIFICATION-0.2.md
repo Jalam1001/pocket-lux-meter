@@ -2,7 +2,7 @@
 
 v0.2 adds a website and a self-contained web app. The Android app is unchanged.
 
-Date: 2026-12-30. Commit: 6523da8 (tests), GitHub Actions run 52829076179.
+Date: 2026-12-30. Updated for the Start measuring button on the Source tab (his request after his first phone look).
 
 ## Environment
 
@@ -17,7 +17,7 @@ Date: 2026-12-30. Commit: 6523da8 (tests), GitHub Actions run 52829076179.
 |---|---|---|---|
 | Rust core unit tests | 5/5 PASS | 5/5 PASS | n/a |
 | WebAssembly core and JavaScript ports vs the Android app's Java code | 12/12 PASS | 12/12 PASS | n/a |
-| Browser tests (front page and web app) | 68/68 PASS | 68/68 PASS | 68/68 PASS |
+| Browser tests (front page and web app) | 71/71 PASS | 71/71 PASS | 71/71 PASS |
 | Android app identical to v0.1 (APK SHA-256 1f5321de…, app/, apk/, signing/ unchanged) | PASS | PASS | n/a |
 
 ## Version integrity
@@ -34,7 +34,7 @@ Date: 2026-12-30. Commit: 6523da8 (tests), GitHub Actions run 52829076179.
 - Graph point thinning: identical points and keep-rate.
 - Camera maths: sRGB decoding, mean linear luminance (grey 118 = 18.1 %), clipped share, E = C × Y ÷ (t × ISO), calibration.
 
-## Browser checks (live site, GitHub Actions)
+## Browser checks (local run; the same suite runs on GitHub Actions and against the live site)
 
 ```
 PASS | front page loads (phone)
@@ -61,6 +61,7 @@ PASS | Start without a source opens the Source tab
 PASS | Source says the sensor is turned off in this browser
 PASS | Source shows the three steps to turn it on
 PASS | light sensor choice is disabled
+PASS | no Start measuring button without a usable source
 PASS | a camera without exposure control is refused (Chromium fake camera)
 PASS | Measure explains that no reading is possible and shows no number
 PASS | app text contrast at least 7:1
@@ -91,6 +92,8 @@ PASS | hiding the page stops measuring, like the Android app
 PASS | no script errors in the sensor run
 PASS | a camera with exposure control is accepted
 PASS | camera estimate becomes the source
+PASS | Source shows a Start measuring button once a usable source is chosen
+PASS | Start measuring opens the Measure tab and starts
 PASS | the app fixes exposure time and ISO (manual mode)
 PASS | estimate follows E = C x Y / (t x ISO): grey 118 at 1/60 s, ISO 100 gives about 489 lx
 PASS | estimate is labelled not calibrated
@@ -114,6 +117,10 @@ Screenshots and a sample CSV from the live run are on the `web-evidence` branch.
 - AmbientLightSensor is off by default in every browser (caniuse.com/ambient-light; W3C Working Draft 14 May 2026). Chromium exposes it with the flag `#enable-generic-sensor-extra-classes`: checked here, absent by default and present with the flag in Chromium 158.
 - Chromium rounds readings to the nearest 50 lx and reports only changes of more than 25 lx (Chromium change described on the W3C Devices and Sensors list, 2021). NOT TESTED here: the virtual sensor in headless Chromium did not connect.
 - Camera exposure control (exposureMode manual, exposureTime, iso): supported by Chrome on Android per the W3C mediacapture-image implementation status. Chromium's fake camera has no exposure control and the app correctly refuses it (checked).
+
+## On his phone (reported from his screenshot, not run by me)
+
+- Chrome 159 on Android: Source tab works; camera estimate available with "exposure lock works"; back camera with exposure 1/38373 s to 1 s and ISO 50 to 800; light sensor off (flag not turned on). A lux reading on the phone has not been reported yet.
 
 ## What was not tested
 

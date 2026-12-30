@@ -133,6 +133,7 @@ try {
     check("Source says the sensor is turned off in this browser", /turned off in this browser/.test(await text(p, "#sensor-state")), await text(p, "#sensor-state"));
     check("Source shows the three steps to turn it on", await p.isVisible("#sensor-steps") && /Generic Sensor Extra Classes/.test(await text(p, "#sensor-steps")));
     check("light sensor choice is disabled", await p.isDisabled('input[value="sensor"]'));
+    check("no Start measuring button without a usable source", !(await p.isVisible("#gomeasure")));
     await p.click("#camcheck");
     await p.waitForFunction(() => /not possible|exposure lock/.test(document.getElementById("camera-state").textContent), null, { timeout: 10000 });
     check("a camera without exposure control is refused (Chromium fake camera)", /not possible here/.test(await text(p, "#camera-state")) && /does not let the app fix/.test(await text(p, "#camera-why")), await text(p, "#camera-why"));
@@ -242,8 +243,11 @@ try {
     await p.waitForFunction(() => /exposure lock works/.test(document.getElementById("camera-state").textContent));
     check("a camera with exposure control is accepted", true);
     check("camera estimate becomes the source", (await text(p, "#badge2")) === "CAMERA ESTIMATE");
+    check("Source shows a Start measuring button once a usable source is chosen", await p.isVisible("#gomeasure") && (await text(p, "#gomeasure")) === "Start measuring");
     await p.screenshot({ path: `${OUT}shots/app-source-camera-phone.png`, fullPage: true });
-    await tab(p, "measure"); await p.click("#start");
+    await p.click("#gomeasure");
+    await p.waitForFunction(() => document.getElementById("state").textContent.startsWith("MEASURING"), null, { timeout: 10000 }).catch(() => {});
+    check("Start measuring opens the Measure tab and starts", await p.isVisible("#measure.page.on") && (await text(p, "#state")).startsWith("MEASURING"));
     await p.waitForFunction(() => !!document.querySelector("#lux .approx"), null, { timeout: 10000 });
     const a = await p.evaluate(() => window.__cam.applied[0]);
     check("the app fixes exposure time and ISO (manual mode)", a.exposureMode === "manual" && Math.abs(a.exposureTime - 10000 / 60) < 1e-6 && a.iso === 100, JSON.stringify(a));
