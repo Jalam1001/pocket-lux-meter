@@ -1,0 +1,7 @@
+{
+  "name": "pocket-lux-meter-web-tests",
+  "private": true,
+  "type": "module",
+  "description": "Browser tests for the Pocket Lux Meter website and web app",
+  "dependencies": { "playwright": "1.63.0" }
+}

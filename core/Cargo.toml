@@ -1,0 +1,17 @@
+[package]
+name = "lux_core"
+version = "0.2.0"
+edition = "2021"
+description = "Pocket Lux Meter maths for the web app: exposure statistics, camera lux estimate, frame luminance"
+license = "MIT"
+publish = false
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[profile.release]
+opt-level = "s"
+lto = true
+panic = "abort"
+codegen-units = 1
+strip = true

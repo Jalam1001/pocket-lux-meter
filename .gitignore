@@ -1,1 +1,4 @@
 build/
+core/target/
+tests/web/node_modules/
+web/app/lux_core.wasm

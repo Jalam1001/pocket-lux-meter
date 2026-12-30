@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#000000">
+<meta name="description" content="Pocket Lux Meter web app: live lux from your browser's light sensor, or a camera estimate.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self'; img-src 'self' data: blob:; media-src 'self' blob: mediastream:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<title>Pocket Lux Meter</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<div class="layout">
+<nav class="tabs" aria-label="Sections">
+  <button class="tab on" data-tab="measure" aria-current="page"><span class="ico" aria-hidden="true">◉</span>Measure</button>
+  <button class="tab" data-tab="source"><span class="ico" aria-hidden="true">⇄</span>Source</button>
+  <button class="tab" data-tab="recordings"><span class="ico" aria-hidden="true">☰</span>Recordings</button>
+  <button class="tab" data-tab="settings"><span class="ico" aria-hidden="true">⚙</span>Settings</button>
+</nav>
+
+<main>
+<!-- MEASURE -->
+<section id="measure" class="page on">
+  <header class="hdr"><h1>Pocket Lux Meter</h1><span id="badge" class="badge none">NO SOURCE</span></header>
+  <div class="cols">
+  <div class="col">
+    <div class="card reading">
+      <div id="state" class="status">STOPPED</div>
+      <div class="bigrow"><output id="lux" class="big" aria-live="polite">–</output><span class="unit">lx</span></div>
+      <div id="note" class="warn">Choose a source to start</div>
+    </div>
+    <div class="btns">
+      <button id="start" class="btn">Start</button>
+      <button id="stop" class="btn stop" disabled>Stop</button>
+      <button id="reset" class="btn">Reset</button>
+    </div>
+    <div id="msg" class="card msg" hidden></div>
+    <div id="nosource" class="card alert" hidden>
+      <h3>No lux reading is possible here</h3>
+      <p>This browser cannot read the light sensor or lock the camera exposure, so the app shows no number. No numbers are made up.</p>
+      <p>You can still open and download your saved recordings, or use Chrome on Android.</p>
+    </div>
+    <div id="calhint" class="card hint" hidden>Calibrate once: measure the same spot with the Android app or a lux meter, then type its reading in Settings, Camera calibration.</div>
+    <div class="card">
+      <div class="grid">
+        <div><div class="k">Minimum</div><div class="v" id="min">–</div></div>
+        <div><div class="k">Maximum</div><div class="v" id="max">–</div></div>
+        <div><div class="k">Time-weighted avg</div><div class="v" id="avg">–</div></div>
+        <div><div class="k">Exposure</div><div class="v" id="hours">–</div></div>
+        <div><div class="k">Measured time</div><div class="v" id="time">0:00</div></div>
+        <div><div class="k">Readings</div><div class="v" id="count">0</div></div>
+      </div>
+    </div>
+  </div>
+  <div class="col">
+    <div class="card graphcard">
+      <h3>Illuminance over time</h3>
+      <canvas id="graph" aria-label="Illuminance over time graph"></canvas>
+    </div>
+    <div id="camview" class="card" hidden>
+      <h3>Camera</h3>
+      <video id="video" playsinline muted></video>
+      <div id="camstat" class="small"></div>
+    </div>
+  </div>
+  </div>
+</section>
+
+<!-- SOURCE -->
+<section id="source" class="page">
+  <header class="hdr"><h1>Source</h1><span id="badge2" class="badge none">NO SOURCE</span></header>
+  <div class="card">
+    <label class="opt" id="opt-sensor">
+      <input type="radio" name="src" value="sensor">
+      <span class="otitle">Light sensor</span> <span id="sensor-state" class="ostate">checking…</span>
+      <span class="small block">Same sensor chip the Android app reads. Best choice. The browser rounds readings to steps of 50 lux.</span>
+      <span id="sensor-steps" class="block" hidden>
+        <ol>
+          <li>Type <code>chrome://flags</code> in the address bar</li>
+          <li>Find <b>Generic Sensor Extra Classes</b>, set it to Enabled</li>
+          <li>Tap Relaunch, then open this page again</li>
+        </ol>
+      </span>
+      <span id="sensor-why" class="small block"></span>
+    </label>
+    <button id="recheck" class="btn wide">Check again</button>
+    <label class="opt" id="opt-camera">
+      <input type="radio" name="src" value="camera">
+      <span class="otitle">Camera estimate</span> <span id="camera-state" class="ostate">not checked yet</span>
+      <span class="small block">Back camera, with exposure time and ISO fixed by the app. Hold a sheet of white paper over the lens, or point the camera at a white card where you want the reading. <b class="orange">Estimate, not calibrated.</b></span>
+      <span id="camera-why" class="small block"></span>
+    </label>
+    <button id="camcheck" class="btn wide">Check the camera</button>
+  </div>
+  <div class="card small" id="browserinfo"></div>
+</section>
+
+<!-- RECORDINGS -->
+<section id="recordings" class="page">
+  <header class="hdr"><h1>Recordings</h1></header>
+  <div class="card small">Kept in this browser only. Download a CSV to keep it on your phone (it goes to your Downloads folder).</div>
+  <div class="card" id="reclist"><p class="small">No recordings yet.</p></div>
+  <div class="btns"><button id="dlall" class="btn">Download all</button><button id="delall" class="btn danger">Delete all…</button></div>
+  <div class="card small">The CSV has the same columns as the Android app, plus one column that names the source (light_sensor or camera_estimate).</div>
+</section>
+
+<!-- SETTINGS -->
+<section id="settings" class="page">
+  <header class="hdr"><h1>Settings</h1></header>
+  <div class="card">
+    <div class="row"><label for="interval">Recording interval</label>
+      <select id="interval">
+        <option value="250">0.25 s</option><option value="500">0.5 s</option><option value="1000" selected>1 s</option>
+        <option value="2000">2 s</option><option value="5000">5 s</option><option value="10000">10 s</option>
+        <option value="30000">30 s</option><option value="60000">60 s</option>
+      </select></div>
+    <div class="row"><label for="save">Save each session</label><select id="save"><option value="1">On</option><option value="0">Off</option></select></div>
+    <div class="row"><label for="wake">Keep screen on</label><select id="wake"><option value="1">On</option><option value="0">Off</option></select></div>
+    <div class="row col1"><label for="factor">Calibration factor (light sensor)</label>
+      <div class="inrow"><input id="factor" type="text" inputmode="decimal" value="1.0" autocomplete="off"><button id="applyf" class="btn sm">Apply</button><button id="resetf" class="btn sm">Use 1.0</button></div>
+      <div class="small">Displayed lux = raw lux × factor. Leave at 1.0 unless you have compared this phone with a calibrated lux meter. Range 0.01 to 100.</div>
+    </div>
+    <div id="lockmsg" class="warn small" hidden>Stop measuring to change these settings.</div>
+  </div>
+  <div class="card">
+    <h3>Camera calibration</h3>
+    <div class="small">Measure with the camera estimate, point a reference meter (the Android app or a lux meter) at the same spot, then type the reference reading.</div>
+    <div class="inrow"><input id="refl" type="text" inputmode="decimal" placeholder="lux" autocomplete="off"><span class="unitsm">lx</span><button id="calib" class="btn sm pri">Calibrate</button><button id="calreset" class="btn sm">Use default</button></div>
+    <div id="calstat" class="small">Status: not calibrated</div>
+  </div>
+  <details class="card"><summary>Device details</summary><div id="details" class="small"></div></details>
+  <details class="card"><summary>About these numbers</summary>
+    <div class="small prose">
+      <p>The light sensor value is what your phone's ambient light sensor reports, passed on by the browser. Chrome rounds it to the nearest 50 lux and only sends a new value when the light changes by more than 25 lux, to protect privacy. Below about 50 lux the reading is rough. The Android app reads the same sensor without that rounding.</p>
+      <p>Phone light sensors are made for screen brightness, not for science: they differ between models, sit behind glass or under the display, respond to the angle of the light, and some read the screen's own light. Without a calibration factor from comparison with a calibrated lux meter the values are uncalibrated and can be off by a large margin.</p>
+      <p>The camera estimate works out lux from the picture brightness and the camera's exposure time and ISO, which the app fixes: lux ≈ C × brightness ÷ (exposure time × ISO). The default constant C assumes a typical phone lens and a white diffuser over the lens. It is an estimate; one calibration against a reference makes it much closer.</p>
+      <p>The sensor and the camera report only while this page is open on screen. If you leave the page or lock the screen, measuring stops. Time-weighted average and lux-hours count only time with a known value.</p>
+      <p>Nothing leaves your device: no account, no server, no tracking. Recordings stay in this browser until you download or delete them.</p>
+    </div>
+  </details>
+  <div class="card small" id="ver"></div>
+</section>
+</main>
+</div>
+<script type="module" src="js/app.js"></script>
+</body>
+</html>

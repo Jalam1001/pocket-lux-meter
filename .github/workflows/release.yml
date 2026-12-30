@@ -25,16 +25,25 @@ jobs:
       - uses: actions/checkout@v4
         with:
           ref: ${{ env.TAG }}
-      - name: Package the tested APK
+      - name: Rust with WebAssembly target
+        run: rustup target add wasm32-unknown-unknown
+      - name: Package the tested APK and the web app
         run: |
           V="${TAG#v}"
           mkdir -p dist
-          # The APK that was tested on the emulators, unchanged: a versioned
-          # name and a fixed name for the releases/latest/download link.
-          cp "apk/PocketLuxMeter-v${V}.apk" "dist/PocketLuxMeter-v${V}.apk"
-          cp "apk/PocketLuxMeter-v${V}.apk" dist/PocketLuxMeter.apk
-          "$ANDROID_HOME"/build-tools/$(ls "$ANDROID_HOME"/build-tools | sort -V | tail -1)/apksigner verify --print-certs "dist/PocketLuxMeter-v${V}.apk" | tee dist/APK-SIGNATURE.txt
+          # The Android app: the newest APK in apk/, unchanged (v0.2 adds the
+          # website and web app; the APK stays the v0.1 file that was tested on
+          # the emulators). A versioned name and a fixed name for the
+          # releases/latest/download link.
+          APK=$(ls apk/PocketLuxMeter-v*.apk | sort -V | tail -1)
+          cp "$APK" "dist/$(basename "$APK")"
+          cp "$APK" dist/PocketLuxMeter.apk
+          "$ANDROID_HOME"/build-tools/$(ls "$ANDROID_HOME"/build-tools | sort -V | tail -1)/apksigner verify --print-certs "$APK" | tee dist/APK-SIGNATURE.txt
           cp "docs/VERIFICATION-${V}.md" dist/ 2>/dev/null || true
+          if [ -d web ]; then
+            tools/build-web.sh
+            (cd web && zip -qr "../dist/PocketLuxMeter-web-v${V}.zip" .)
+          fi
           (cd dist && sha256sum * > SHA256SUMS.txt)
           ls -la dist
       - name: Attach to release

@@ -1,0 +1,94 @@
+name: Website and web app
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Android app untouched since v0.1 (version integrity)
+        run: |
+          echo "1f5321def6f27dd7db93162bfb348ed6ff911efd279ab72b9e8487042aa56c22  apk/PocketLuxMeter-v0.1.apk" | sha256sum -c
+          git diff --quiet v0.1 HEAD -- app apk signing tools/build.sh tools/test.sh && echo "app/, apk/, signing/ and the APK build and test scripts are identical to v0.1"
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - name: Rust with WebAssembly target
+        run: rustup target add wasm32-unknown-unknown
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install Playwright Chromium
+        run: |
+          cd tests/web && npm install --no-audit --no-fund
+          npx playwright install --with-deps chromium
+      - name: Test (core unit tests, Java vectors, WebAssembly vs Java, browser)
+        run: |
+          mkdir -p build/web-test
+          PLM_RESULTS=build/web-test/core-results.json tools/test-web.sh 2>&1 | tee build/web-test/log.txt
+      - name: Evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: web-test
+          path: build/web-test
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: web
+
+  deploy:
+    needs: test
+    runs-on: ubuntu-24.04
+    environment:
+      name: github-pages
+      url: ${{ steps.d.outputs.page_url }}
+    steps:
+      - id: d
+        uses: actions/deploy-pages@v4
+
+  live-check:
+    needs: deploy
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Browser tests against the live site
+        run: |
+          cd tests/web && npm install --no-audit --no-fund && npx playwright install --with-deps chromium && cd ../..
+          sleep 30
+          mkdir -p build/live
+          BASE_URL="https://jalam1001.github.io/pocket-lux-meter/" PLM_OUT=build/live/ node tests/web/ui.test.mjs 2>&1 | tee build/live/log.txt
+      - name: Push evidence to the web-evidence branch
+        if: always()
+        run: |
+          mkdir -p out && cp -r build/live out/live 2>/dev/null || true
+          cd out
+          git init -q -b web-evidence
+          git config user.name "github-actions"
+          git config user.email "github-actions@users.noreply.github.com"
+          echo "commit ${GITHUB_SHA}, run ${GITHUB_RUN_ID}, $(date -u +%FT%TZ)" > README.txt
+          git add -A
+          git commit -qm "Live web evidence for ${GITHUB_SHA}"
+          git push -f "https://x-access-token:${{ github.token }}@github.com/${GITHUB_REPOSITORY}.git" web-evidence

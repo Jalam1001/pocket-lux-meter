@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#000000">
+<meta name="description" content="Pocket Lux Meter turns your phone's light sensor into a logging lux meter: live reading, graph, averages and lux-hours, saved as CSV. Android app and web app.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<title>Pocket Lux Meter: your phone as a lux meter</title>
+<link rel="icon" href="app/icons/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+<header class="hero">
+  <div class="wrap herogrid">
+    <div>
+      <p class="kicker">Light measurement in your pocket</p>
+      <h1>Pocket Lux Meter</h1>
+      <p class="lead">Turn your phone's light sensor into a logging lux meter. Live reading, graph, averages and lux-hours, saved as CSV.</p>
+      <div class="ctas">
+        <a class="cta a" href="app/">Open the web app</a>
+        <a class="cta b" href="https://github.com/Jalam1001/pocket-lux-meter/releases/latest/download/PocketLuxMeter.apk">Download the Android app (APK)</a>
+      </div>
+      <p class="small">The Android app reads the sensor directly. The web app runs in your browser and needs no install. Both work offline, with no account and nothing sent anywhere.</p>
+    </div>
+    <div class="sun" aria-hidden="true">
+      <svg viewBox="0 0 300 300"><defs><radialGradient id="g" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#fff3b0"/><stop offset=".55" stop-color="#ffd23f"/><stop offset="1" stop-color="#ffd23f" stop-opacity="0"/></radialGradient></defs>
+        <circle cx="150" cy="150" r="140" fill="url(#g)" opacity=".35"/><circle cx="150" cy="150" r="62" fill="#ffd23f"/>
+        <g stroke="#ffd23f" stroke-width="12" stroke-linecap="round"><path d="M150 20v34M150 246v34M20 150h34M246 150h34M58 58l24 24M218 218l24 24M58 242l24-24M218 82l24-24"/></g>
+        <text x="150" y="163" text-anchor="middle" font-size="38" font-weight="700" fill="#000" font-family="DejaVu Sans Mono, monospace">lux</text></svg>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="card yours" id="yours">
+    <h2>Your browser right now</h2>
+    <p id="check" class="big-line">Checking…</p>
+    <p id="check-more" class="small"></p>
+  </section>
+
+  <section class="features">
+    <div class="feat"><h3>Live lux</h3><p>A large live reading, minimum, maximum and the time-weighted average.</p></div>
+    <div class="feat"><h3>Lux-hours</h3><p>Cumulative light exposure over the whole session, the number light studies use.</p></div>
+    <div class="feat"><h3>Graph</h3><p>Illuminance over time, for minutes or hours, on phones and tablets in either orientation.</p></div>
+    <div class="feat"><h3>CSV records</h3><p>Every session saved with timestamps, ready for a spreadsheet or your own analysis.</p></div>
+  </section>
+
+  <section class="card">
+    <h2>Which browsers can read the light sensor</h2>
+    <table>
+      <tr><th scope="row">Chrome on Android</th><td class="y">Yes, after one setting</td></tr>
+      <tr><th scope="row">Edge, Opera</th><td class="y">Yes, after one setting</td></tr>
+      <tr><th scope="row">Samsung Internet</th><td class="n">No</td></tr>
+      <tr><th scope="row">Firefox</th><td class="n">No</td></tr>
+      <tr><th scope="row">Safari (iPhone, iPad)</th><td class="n">No</td></tr>
+    </table>
+    <p class="small">Browsers keep the light sensor switched off by default. Chrome rounds its readings to the nearest 50 lux, so dim rooms read roughly. The Android app has no such limit.</p>
+  </section>
+
+  <section class="card">
+    <h2>Turn the sensor on in Chrome</h2>
+    <ol class="steps">
+      <li>Type <code>chrome://flags</code> in the address bar</li>
+      <li>Search for <b>Generic Sensor Extra Classes</b> and set it to <b>Enabled</b></li>
+      <li>Tap <b>Relaunch</b>, then open the web app</li>
+    </ol>
+  </section>
+
+  <section class="card">
+    <h2>No sensor? The camera estimate</h2>
+    <p>Where the sensor is off, Chrome on Android can use the back camera with its exposure time and ISO fixed by the app, and work out lux from the picture brightness. The result is labelled as an estimate. Calibrate it once against the Android app or a lux meter to bring it much closer.</p>
+    <p>Where neither the sensor nor a fixed camera exposure is available, the web app says so and shows no number. It never makes readings up.</p>
+  </section>
+
+  <section class="card">
+    <h2>What the numbers mean</h2>
+    <p>Phone light sensors are made for screen brightness, not for science. They differ between models, sit behind glass and respond to the angle of the light. Without a calibration factor from a calibrated lux meter the readings are uncalibrated, and no absolute accuracy is claimed.</p>
+  </section>
+
+  <section class="card">
+    <h2>Private by design</h2>
+    <p>No account, no server, no tracking. The Android app has no internet permission. The web app keeps recordings in your browser until you download or delete them. The lux maths runs on your device as WebAssembly.</p>
+  </section>
+</main>
+
+<footer class="wrap foot">
+  <p><a href="https://github.com/Jalam1001/pocket-lux-meter">Source code on GitHub</a> · <span id="ver">Web app 0.2.0 · Android app 0.1</span></p>
+  <p class="small">Idea, requirements and testing: Javed. Built with Claude (Anthropic).</p>
+</footer>
+<script src="site.js"></script>
+</body>
+</html>
