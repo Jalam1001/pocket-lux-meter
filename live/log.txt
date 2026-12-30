@@ -1,0 +1,80 @@
+PASS front page loads (phone)
+PASS front page title (phone)
+PASS front page "Open the web app" goes to app/ (phone)
+PASS front page APK link is the latest release APK (phone)
+PASS front page tells this Chrome the sensor needs the setting (phone)
+PASS front page text contrast at least 7:1 (phone)
+PASS front page has no sideways scrolling (phone)
+PASS front page has no script errors (phone)
+PASS front page loads (tablet)
+PASS front page title (tablet)
+PASS front page "Open the web app" goes to app/ (tablet)
+PASS front page APK link is the latest release APK (tablet)
+PASS front page tells this Chrome the sensor needs the setting (tablet)
+PASS front page text contrast at least 7:1 (tablet)
+PASS front page has no sideways scrolling (tablet)
+PASS front page has no script errors (tablet)
+PASS front page button opens the web app
+PASS front page sees the sensor when the setting is on
+PASS app shows no number without a source
+PASS app asks for a source
+PASS Start without a source opens the Source tab
+PASS Source says the sensor is turned off in this browser
+PASS Source shows the three steps to turn it on
+PASS light sensor choice is disabled
+PASS no Start measuring button without a usable source
+PASS a camera without exposure control is refused (Chromium fake camera)
+PASS Measure explains that no reading is possible and shows no number
+PASS app text contrast at least 7:1
+PASS app has no script errors
+PASS real sensor API, sensor permission not given (headless default): says blocked for this site
+PASS real sensor API, permission given, computer has no light sensor: says no sensor reachable
+PASS with a sensor the app picks the light sensor
+PASS live reading shows the sensor value
+PASS state shows measuring and recording
+PASS minimum and maximum
+PASS reading count
+PASS time-weighted average lies between min and max
+PASS lux-hours equal average x measured time
+PASS graph is drawn
+PASS settings are locked while measuring
+PASS Stop ends measuring
+PASS calibration factor doubles the displayed values
+PASS factor outside 0.01 to 100 is refused
+PASS each Start makes a new recording
+PASS CSV file name like the Android app
+PASS CSV header: the Android columns plus source
+PASS CSV rows hold the sensor values in order
+PASS CSV lux-hours never go down
+PASS CSV metadata names the source and the browser rounding
+PASS recordings survive a reload
+PASS a recording can be deleted
+PASS hiding the page stops measuring, like the Android app
+PASS no script errors in the sensor run
+PASS a camera with exposure control is accepted
+PASS camera estimate becomes the source
+PASS Source shows a Start measuring button once a usable source is chosen
+PASS Start measuring opens the Measure tab and starts
+PASS the app fixes exposure time and ISO (manual mode)
+PASS estimate follows E = C x Y / (t x ISO): grey 118 at 1/60 s, ISO 100 gives about 489 lx
+PASS estimate is labelled not calibrated
+PASS calibration hint is shown
+PASS one calibration brings the estimate to the reference
+PASS label changes to calibrated once
+PASS in too much light the app steps down to the shortest exposure and lowest ISO, then shows no estimate
+PASS if the camera leaves manual exposure, the app asks again, then uses the exposure the camera reports and says so
+PASS no script errors in the camera run
+PASS phone camera "lateReport": estimate about 489 lx with the fixed exposure
+PASS phone camera "lateReport": no script errors
+PASS phone camera "neverManual": estimate about 491 lx with the camera's own exposure, labelled
+PASS phone camera "neverManual": no script errors
+PASS phone camera "reject": estimate about 491 lx with the camera's own exposure, labelled
+PASS phone camera "reject": no script errors
+PASS phone camera "noValues": no estimate and a plain reason
+PASS phone camera "noValues": no script errors
+PASS tablet landscape: side rail and two columns
+PASS tablet: no sideways scrolling
+PASS web app opens with no network after the first visit
+PASS installable: manifest with name, icons and standalone display
+PASS version 0.2.0 shown in Settings
+ui: 79 passed, 0 failed (https://jalam1001.github.io/pocket-lux-meter/)

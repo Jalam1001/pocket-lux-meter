@@ -1,0 +1,20 @@
+# app: Pocket Lux Meter web app 0.2.0
+# started: 2026-12-30T20:54:17.989Z
+# browser: Chrome 153
+# source: light_sensor
+# browser_rounding: Chrome reports the light sensor rounded to the nearest 50 lx and only when it changes by more than 25 lx
+# note: uncalibrated sensor output; not a certified measurement
+# recording_interval_s: 0.25
+# calibration_factor: 1
+# method: each row is the latest value at that moment; a value holds until the next reading. cumulative_lux_hours is the time integral of corrected lux since the last Reset
+timestamp_local,unix_time_ms,elapsed_s,lux_raw,calibration_factor,lux_corrected,cumulative_lux_hours,readings_in_interval,source
+2026-12-30T20:54:18.240Z,1798664058240,0.250,120,1,120,0.007677,1,light_sensor
+2026-12-30T20:54:18.490Z,1798664058490,0.500,120,1,120,0.016007,0,light_sensor
+2026-12-30T20:54:18.740Z,1798664058740,0.750,300,1,300,0.030110,1,light_sensor
+2026-12-30T20:54:18.990Z,1798664058990,1.000,300,1,300,0.050952,0,light_sensor
+2026-12-30T20:54:19.240Z,1798664059240,1.250,450,1,450,0.072252,1,light_sensor
+2026-12-30T20:54:19.490Z,1798664059490,1.500,450,1,450,0.103514,0,light_sensor
+2026-12-30T20:54:19.740Z,1798664059740,1.750,450,1,450,0.134764,0,light_sensor
+2026-12-30T20:54:19.990Z,1798664059990,2.000,50,1,50,0.148370,1,light_sensor
+2026-12-30T20:54:20.240Z,1798664060240,2.250,50,1,50,0.151842,0,light_sensor
+2026-12-30T20:54:20.490Z,1798664060490,2.500,50,1,50,0.155313,0,light_sensor

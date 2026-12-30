@@ -1,0 +1,403 @@
+{
+ "suite": "ui",
+ "base": "https://jalam1001.github.io/pocket-lux-meter/",
+ "pass": 79,
+ "fail": 0,
+ "results": [
+  {
+   "name": "front page loads (phone)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "front page title (phone)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "front page \"Open the web app\" goes to app/ (phone)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "front page APK link is the latest release APK (phone)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "front page tells this Chrome the sensor needs the setting (phone)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "front page text contrast at least 7:1 (phone)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "front page has no sideways scrolling (phone)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "front page has no script errors (phone)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "front page loads (tablet)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "front page title (tablet)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "front page \"Open the web app\" goes to app/ (tablet)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "front page APK link is the latest release APK (tablet)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "front page tells this Chrome the sensor needs the setting (tablet)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "front page text contrast at least 7:1 (tablet)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "front page has no sideways scrolling (tablet)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "front page has no script errors (tablet)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "front page button opens the web app",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "front page sees the sensor when the setting is on",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "app shows no number without a source",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "app asks for a source",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "Start without a source opens the Source tab",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "Source says the sensor is turned off in this browser",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "Source shows the three steps to turn it on",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "light sensor choice is disabled",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "no Start measuring button without a usable source",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "a camera without exposure control is refused (Chromium fake camera)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "Measure explains that no reading is possible and shows no number",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "app text contrast at least 7:1",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "app has no script errors",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "real sensor API, sensor permission not given (headless default): says blocked for this site",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "real sensor API, permission given, computer has no light sensor: says no sensor reachable",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "with a sensor the app picks the light sensor",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "live reading shows the sensor value",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "state shows measuring and recording",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "minimum and maximum",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "reading count",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "time-weighted average lies between min and max",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "lux-hours equal average x measured time",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "graph is drawn",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "settings are locked while measuring",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "Stop ends measuring",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "calibration factor doubles the displayed values",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "factor outside 0.01 to 100 is refused",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "each Start makes a new recording",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "CSV file name like the Android app",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "CSV header: the Android columns plus source",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "CSV rows hold the sensor values in order",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "CSV lux-hours never go down",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "CSV metadata names the source and the browser rounding",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "recordings survive a reload",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "a recording can be deleted",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "hiding the page stops measuring, like the Android app",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "no script errors in the sensor run",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "a camera with exposure control is accepted",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "camera estimate becomes the source",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "Source shows a Start measuring button once a usable source is chosen",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "Start measuring opens the Measure tab and starts",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "the app fixes exposure time and ISO (manual mode)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "estimate follows E = C x Y / (t x ISO): grey 118 at 1/60 s, ISO 100 gives about 489 lx",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "estimate is labelled not calibrated",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "calibration hint is shown",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "one calibration brings the estimate to the reference",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "label changes to calibrated once",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "in too much light the app steps down to the shortest exposure and lowest ISO, then shows no estimate",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "if the camera leaves manual exposure, the app asks again, then uses the exposure the camera reports and says so",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "no script errors in the camera run",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "phone camera \"lateReport\": estimate about 489 lx with the fixed exposure",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "phone camera \"lateReport\": no script errors",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "phone camera \"neverManual\": estimate about 491 lx with the camera's own exposure, labelled",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "phone camera \"neverManual\": no script errors",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "phone camera \"reject\": estimate about 491 lx with the camera's own exposure, labelled",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "phone camera \"reject\": no script errors",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "phone camera \"noValues\": no estimate and a plain reason",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "phone camera \"noValues\": no script errors",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "tablet landscape: side rail and two columns",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "tablet: no sideways scrolling",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "web app opens with no network after the first visit",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "installable: manifest with name, icons and standalone display",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "version 0.2.0 shown in Settings",
+   "ok": true,
+   "detail": ""
+  }
+ ]
+}
